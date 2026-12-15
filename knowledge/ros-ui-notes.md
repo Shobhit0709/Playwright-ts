@@ -54,3 +54,64 @@ Environment: login host `qalogin.workpulse.com`, app `qasite.workpulse.com` (QA)
 ## Known mismatch with a case (observed 2026-12-15)
 
 - **TC-154916** ("create an Audit workflow as Draft with valid name, module and form") says to select a module and a form. The dialog has App and Status but no Form field and no DD_Foodquality. A human override set it to NEEDS_CLARIFICATION (by Shobhit, 2026-12-15) and it is on hold in `config/pilot.json` until the case author says where the form is chosen.
+- Later observation (2026-12-15, `scripts/inspect-workflow-editor.mts`): the form is not chosen on the workflow. It is chosen per trigger rule, in the Add Rule dialog under "Entity scope" (a list of about 60 forms; DD_Foodquality is not in it).
+
+## Creating a workflow and the editor (observed 2026-12-15, `scripts/inspect-workflow-editor.mts`, QA)
+
+Inspection workflow: `AUTO-INSPECT-20261215132858211` (id 40), created once, never published or activated.
+
+- Saving the New Workflow dialog (App Audit, Status Draft, other fields default) shows a success toast titled "Unified Plan" with the text **"Workflow created"** (class `toast fade wp-toast show success`, `role="alert"`). It is inside the iframe, outside the dialog, top right. The dialog closes and the **editor opens in place**: the iframe moves to `/wp/#/unifiedplan/config/workflows/40` while the **outer page URL stays** `https://qasite.workpulse.com/UnifiedPlan#/wp/#/unifiedplan/config/workflows`.
+- The list went from 17 to 18 workflows ("Showing 1–18 of 18"). The new row reads "<name> Audit v1 · Draft 0 0 0 Draft" and has a Publish button (never clicked). RULES counts in the list row follow the rules saved (3, then 4).
+- Because the outer URL does not change, going to the list URL again does not leave the editor. **"Back to workflows"** is an icon button in the editor with the title "Back to workflows" and an empty accessible name (find it with `getByTitle`). The sidebar "Workflows" link did not bring the list back from the editor within 8 s.
+- A workflow is opened from the list with the icon button titled "Open workflow" in its row.
+
+### Editor layout
+
+- Heading = workflow name; below it "Audit v1 Draft". Buttons: Back to workflows, Version history, Edit Workflow, Publish, **Delete Draft** (Publish and Delete Draft were never clicked). Line "Statuses: Open  In Progress Done  Locations: all".
+- Tabs: **Trigger Rules N** (N = number of rules), **Steps 0**, **Closed Loop**. The Trigger Rules tab has an **Add Rule** button and a table with columns Rule, Condition, Priority, Owner, Re-fire, Scope, Enabled, Actions. With no rules it says "No trigger rules yet — plans can still be created manually."
+- Not observed: the Steps tab, the Closed Loop tab, Version history, Edit Workflow.
+
+### Add Rule dialog "New Trigger Rule"
+
+- Buttons: Cancel, Save Rule. Fields before a metric is chosen: **Rule name** (placeholder "e.g. Food cost above 32% for 2 periods", counter 0/150, "Must be unique within the workflow"), **Priority** (default High; options Critical, High, Medium, Low), **Metric** ("Select the metric this rule watches"), **Plan owner** (default Location Manager; options District Manager, Location Manager, Employee's Manager, Metric Owner, Specific Role, Escalation Chain), **Requires approval** switch (off), **Re-fire before outcome** switch (on, disabled, "No closed loop on this workflow — re-fire is always on."), **Cooldown (days)** (number, placeholder "0 = fire every time", min 0), **Plan due (days)** (default 7, min 1), **Enabled** switch (on).
+- The rule type is chosen in the **Metric** dropdown. Options for an Audit workflow: "Audit - AI Submission Review" (AI review · StoreForm · Score), "Audit - Overdue Audits" (Threshold · Count), "Audit - Question Answer" (Event · Audit question · Count), "Audit - Score %" (Threshold · StoreForm · Percentage), "Audit - Score Trend" (PeriodOverPeriod · StoreForm · Percentage).
+
+### AI Submission Review rule form
+
+- Extra fields after choosing the metric: **Evaluation instructions \*** (textarea, counter 0/4000, 20–4000 characters, with an Expand button), **Days** (default 180, min 30, max 365: earlier audits of the same store and form within this many days are compared), **AI severity score** (default 50, min 0, max 100: "This score and above creates a work item"), **Entity scope \*(StoreForm)** (dropdown "Select StoreForm", one form per rule), **Approver** (Location Manager by default; options District Manager, Location Manager, Employee's Manager, Metric Owner, Specific Role). **Requires approval** is switched on by default for this metric.
+- **The operator is fixed**: there is no operator control; a saved rule reads "severity >= N".
+- The Entity scope list has about 60 forms (for example "General Audit", "DD Food Safety Assessment", "Dunkin Store Operations & Compliance Audit 2025"). **"DD_Foodquality" is not in the list** (not observed under that name).
+
+### Score % rule form
+
+- Extra fields: **Condition** operator dropdown (default "> greater than"; options "> greater than", "≥ greater or equal", "< less than", "≤ less or equal", "= equal", "drop greater than", "between"), **Value** (number, no default), **Entity scope \*(StoreForm)**. A note says the metric is evaluated over the current fiscal week and fires on the first breach (no "hold for N periods" option). **The operator is chosen** by the user. **Requires approval** is off by default.
+- Score % value validation (for example a value above 100) was **not observed**.
+
+### Severity validation, AI Submission Review (observed 2026-12-15)
+
+- Typed **-1**: no message; Save Rule accepted it ("Rule created" toast) and the saved rule reads **"severity >= 0"** (the value was changed to 0).
+- Typed **101**: no message; accepted; the saved rule reads **"severity >= 100"** (changed to 100).
+- Typed **"abc"**: the number input does not accept letters, so the field stayed empty. With the field empty, an inline message "**The AI severity score must be between 0 and 100.**" (class `invalid-feedback d-block`, inside the dialog) was shown, and Save Rule showed a warning toast "Unified Plan — **The AI severity score must be between 0 and 100.**" (inside the iframe, outside the dialog). The dialog stayed open.
+- The browser's own validation message was empty in all three cases. Whether the -1 and 101 values are changed by the app or by the number input was **not observed**; the outcome (saved as 0 and 100, no rejection) is what was seen.
+
+### Saved rules and persistence (observed 2026-12-15)
+
+- Saving a valid rule shows a success toast "Unified Plan — Rule created" (inside the iframe, outside the dialog) and the dialog closes. The Trigger Rules tab counter and the table update.
+- A saved AI review rule shows in the table as: Rule "AUTO-INSPECT rule A (50, 180)" with the line "Audit - AI Submission Review · StoreForm"; Condition "AI review · severity >= 50 · 180 days history"; Priority "High"; Owner "Location Manager"; Re-fire "Every time"; Scope "1 selected"; the Enabled cell has no text (a switch); Actions has two icon buttons with no accessible name (not clicked).
+- A saved Score % rule (operator ≤, value 80) shows Condition "Audit - Score % <= 80".
+- After going back to the list with "Back to workflows" and opening the workflow again, **all 4 rules were still there** and the tab read "Trigger Rules 4".
+- Not observed: editing or removing a rule (the Actions icons were not clicked).
+
+### State left on QA by the inspection
+
+Workflow `AUTO-INSPECT-20261215132858211` (id 40), Draft, v1, with 4 rules: "AUTO-INSPECT rule V1" (severity >= 0), "AUTO-INSPECT rule V2" (severity >= 100), "AUTO-INSPECT rule A (50, 180)" and "AUTO-INSPECT rule B (score <= 80)". The list has 18 workflows. Nothing was published, activated or deleted. Removing this workflow is still to be done by hand.
+
+### Toasts and messages (summary)
+
+Every toast and message seen (workflow created, rule created, the severity warning, the blank-name warning) appeared inside the iframe and none outside it. Toasts are at the top right, outside the dialog; inline field messages are inside the dialog.
+
+## Decisions (human)
+
+These are decisions made by a person, not observations of the app. They can be changed only by the person who made them.
+
+- **D1 (2026-12-15, Shobhit):** tests create their own Draft workflow in setup, with App "Audit" and a name from `uniqueName()` (prefix `AUTO-`). Cleaning up `AUTO-` workflows is still to be planned.

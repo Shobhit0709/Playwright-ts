@@ -1,0 +1,21 @@
+{
+  "step": "generate",
+  "version": 1,
+  "caseId": 154922,
+  "suite": 154914,
+  "rev": 1,
+  "hash8": "2f6972d8",
+  "readiness": "READY",
+  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "status": "skipped",
+  "reason": "Step 5 expects a validation message but gives no text, the case does not say which Draft workflow to open, and knowledge/ros-ui-notes.md has nothing on the rule editor.",
+  "files": {"test": null, "page": null},
+  "testTitle": null,
+  "policyFindings": [],
+  "notes": ["Precheck verified by reading: readiness READY, specHash matches contentHash, case not on hold, suite folders match.", "Nothing was run or opened in a browser."],
+  "openQuestions": [
+    "Step 3: which Draft workflow should be opened (name), or may the test create its own Draft workflow and with which App?",
+    "Step 3 and 4: what is the severity input in the AI Submission Review rule editor called, and what does 'Values accepted' look like (no message, no error)?",
+    "Step 5: what is the exact validation message shown for -1, 101 and abc (one text for all three, or different)?"
+  ]
+}

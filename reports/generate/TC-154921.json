@@ -1,0 +1,21 @@
+{
+  "step": "generate",
+  "version": 1,
+  "caseId": 154921,
+  "suite": 154914,
+  "rev": 1,
+  "hash8": "3852637e",
+  "readiness": "READY",
+  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "status": "skipped",
+  "reason": "The case does not say which existing Draft workflow to open, and knowledge/ros-ui-notes.md has nothing on the workflow editor or rule editor, so the steps cannot be written without guessing.",
+  "files": {"test": null, "page": null},
+  "testTitle": null,
+  "policyFindings": [],
+  "notes": ["Precheck verified by reading: readiness READY, specHash matches contentHash, case not on hold, suite folders match.", "Nothing was run or opened in a browser."],
+  "openQuestions": [
+    "Step 3: which existing Draft workflow should be opened (name), or may the test create its own Draft workflow first and with which App?",
+    "Step 4: how is the AI Submission Review rule added in the workflow editor (which button, field labels for severity and history, and is the operator >= chosen or fixed)?",
+    "Step 4 and 5: how is the rule shown with its values and what does 'persists after reopening' check exactly (which text or fields)?"
+  ]
+}
