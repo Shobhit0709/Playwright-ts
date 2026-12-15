@@ -13,7 +13,8 @@
     "stale": "tsx scripts/stale-tests.ts",
     "readiness:check": "tsx scripts/readiness-check.ts",
     "generate:precheck": "tsx scripts/generate-precheck.ts",
-    "pageobjects:check": "tsx scripts/pageobjects-check.ts"
+    "pageobjects:check": "tsx scripts/pageobjects-check.ts",
+    "verify": "tsx scripts/verify.ts"
   },
   "keywords": [],
   "author": "",

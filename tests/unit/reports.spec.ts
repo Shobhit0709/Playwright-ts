@@ -91,6 +91,18 @@ test.describe('generate report', () => {
 });
 
 test.describe('verify report', () => {
+  test('NOT_RUN: dry-run report with no runs is valid and needs a reason', () => {
+    const dry = { ...verify(), runs: [], verdict: 'NOT_RUN', mode: 'dry-run', typecheck: 'passed', notRunReason: 'dry run' };
+    expect(validateVerifyReport(dry)).toEqual([]);
+    expect(validateVerifyReport({ ...dry, notRunReason: undefined }).join()).toMatch(/notRunReason is required/);
+    expect(validateVerifyReport({ ...dry, runs: [run(1)] }).join()).toMatch(/runs must be empty/);
+  });
+  test('a dry-run report cannot claim PASS; notRunReason is only for NOT_RUN; mode and typecheck are checked', () => {
+    expect(validateVerifyReport({ ...verify(), mode: 'dry-run' }).join()).toMatch(/dry-run report must have the verdict NOT_RUN/);
+    expect(validateVerifyReport({ ...verify(), notRunReason: 'x' }).join()).toMatch(/only for the verdict NOT_RUN/);
+    expect(validateVerifyReport({ ...verify(), mode: 'full', typecheck: 'passed' })).toEqual([]);
+    expect(validateVerifyReport({ ...verify(), mode: 'x', typecheck: 'y' }).join()).toMatch(/mode must be.*typecheck must be/);
+  });
   test('valid PASS sample passes', () => expect(validateVerifyReport(verify())).toEqual([]));
   test('verdict must match the runs', () => {
     expect(validateVerifyReport({ ...verify(), verdict: 'FAIL' }).join()).toMatch(/verdict is FAIL but the runs give PASS/);

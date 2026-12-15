@@ -18,6 +18,7 @@ Playwright + TypeScript end-to-end tests for ROS (Restaurant Operating System).
 - `npm run e2e:single-attempt` - runs `@single-attempt` tests only, once, with no retries. Run it only when the user explicitly asks.
 - `npm run typecheck` - `tsc --noEmit` over the whole project.
 - `npm run sync -- --plan 128792 --suite 154914 [--ids 154916-154920] [--dry-run]` - sync Azure DevOps test cases into markdown specs and report what changed (see below). `npm run fetch` is an alias.
+- `npm run verify -- --ids 154917 [--dry-run] [--include-single-attempt]` - verifier, pure code (see "Verify" below). `--dry-run` never starts the browser.
 - `npm run stale` - list tests whose source case changed or was removed. Reports only; exit code 1 if anything is stale or removed.
 
 ### @single-attempt tests
@@ -58,6 +59,15 @@ The `readiness-reviewer` subagent (`.claude/agents/readiness-reviewer.md`) reads
 - `override` in `readiness.json` is a human decision `{verdict, note, by, date}`. Only people write it; the agent keeps it unchanged. It wins over the agent's verdict in counts and tables.
 - `specHash` is the case's `contentHash` from `state.json` at review time. If it no longer matches, the entry is OUTDATED and is re-reviewed on the next run.
 - After every review run `npm run readiness:check` (`-- --allow-unreviewed` for partial runs, `-- --suite <id>` when several suites exist). It checks: one verdict per case, counts add up to the suite size, every reason non-empty and one line, valid flags and complexity, `readiness.md` counts match the json, and no override was lost or changed compared with the last committed `readiness.json` (or `--baseline <file>`). It exits 1 on any error. If the agent changed anything other than the two readiness files (check `git status`), stop and tell the user.
+
+### Verify (does a generated test pass?)
+
+- `npm run verify -- --ids <ids> [--dry-run]` is pure code (no agent). Per case it finds the test by its `// source: TC-<id>` comment and runs, in this order: rule checks, `npm run typecheck` (once), then 3 separate Playwright runs (`--retries 0`, trace kept on failure), and writes `reports/verify/TC-<id>.json`. The browser starts only if the rules and typecheck pass.
+- Rule checks (`utils/verify.ts`; ids in the report's `policyFindings`): source comment present and exact, its hash8 equals the current `contentHash` in `state.json`, no `test.skip`/`fixme`/`only` or other banned patterns from `config/policy.json`, no fixed `waitForTimeout`, at least one `expect`, title format and case id, no hard-coded credentials (literals, and any `.env` secret value, reported by name only), no retries, the test file is a `*.spec.ts` under the suite's tests folder in `config/suite-map.json`, and its relative imports resolve only under `pages/` or `utils/`.
+- `--dry-run`: rule checks and typecheck only, prints the report, writes nothing, never starts the browser (verdict `NOT_RUN`).
+- A case tagged `@single-attempt` is never run by verify (verdict `NOT_RUN`) unless `--include-single-attempt` is passed explicitly; then it runs ONCE in the `single-attempt` project. Pass the flag only when the user asked for it.
+- Verdicts: `PASS` all runs passed, `FLAKY` mixed, `FAIL` none passed, `NOT_RUN` browser not started (reason in `notRunReason`). Run the real 3-run mode against QA only when the user approves it.
+- Verify never edits tests. A failure goes to the healer under the healing rules below.
 
 ## Structure
 

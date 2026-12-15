@@ -57,7 +57,11 @@ export interface VerifyRun {
   screenshotPath?: string;
 }
 
-/** Written by the verify step. PASS = all runs passed, FAIL = none passed, FLAKY = mixed. */
+/**
+ * Written by the verify step. PASS = all runs passed, FAIL = none passed, FLAKY = mixed.
+ * NOT_RUN = the browser was not started (dry run, a rule or typecheck failure, or a @single-attempt case without the
+ * explicit flag): `runs` is empty and `notRunReason` says why. `mode` and `typecheck` are optional for older reports.
+ */
 export interface VerifyReport {
   step: 'verify';
   version: typeof REPORT_VERSION;
@@ -66,8 +70,11 @@ export interface VerifyReport {
   verifiedAt: string;
   requiredRuns: number;
   runs: VerifyRun[];
-  verdict: 'PASS' | 'FAIL' | 'FLAKY';
+  verdict: 'PASS' | 'FAIL' | 'FLAKY' | 'NOT_RUN';
   policyFindings: PolicyFinding[];
+  mode?: 'dry-run' | 'full';
+  typecheck?: 'passed' | 'failed' | 'not-run';
+  notRunReason?: string;
 }
 
 export type HealChangeKind = 'locator' | 'wait' | 'test-data';
@@ -184,8 +191,17 @@ export function validateVerifyReport(r: unknown): string[] {
   checkRelative(r.testFile, 'testFile', errors);
   if (!isIso(r.verifiedAt)) errors.push('verifiedAt must be an ISO date');
   if (!isInt(r.requiredRuns) || (r.requiredRuns as number) < 1) errors.push('requiredRuns must be a positive integer');
-  if (!['PASS', 'FAIL', 'FLAKY'].includes(r.verdict as string)) errors.push('verdict must be PASS, FAIL or FLAKY');
-  if (!Array.isArray(r.runs) || r.runs.length === 0) errors.push('runs must be a non-empty array');
+  if (!['PASS', 'FAIL', 'FLAKY', 'NOT_RUN'].includes(r.verdict as string)) errors.push('verdict must be PASS, FAIL, FLAKY or NOT_RUN');
+  if (r.mode !== undefined && r.mode !== 'dry-run' && r.mode !== 'full') errors.push('mode must be "dry-run" or "full"');
+  if (r.typecheck !== undefined && !['passed', 'failed', 'not-run'].includes(r.typecheck as string)) errors.push('typecheck must be passed, failed or not-run');
+  if (r.verdict === 'NOT_RUN') {
+    if (!Array.isArray(r.runs) || r.runs.length !== 0) errors.push('runs must be empty when the verdict is NOT_RUN');
+    if (!isStr(r.notRunReason)) errors.push('notRunReason is required when the verdict is NOT_RUN');
+  } else if (r.mode === 'dry-run') errors.push('a dry-run report must have the verdict NOT_RUN');
+  else if (r.notRunReason !== undefined) errors.push('notRunReason is only for the verdict NOT_RUN');
+  if (r.verdict === 'NOT_RUN') {
+    /* no runs to check */
+  } else if (!Array.isArray(r.runs) || r.runs.length === 0) errors.push('runs must be a non-empty array');
   else {
     r.runs.forEach((run, i) => {
       const at = `runs[${i}]`;
