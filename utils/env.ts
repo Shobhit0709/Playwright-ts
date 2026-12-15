@@ -34,9 +34,9 @@ export const env = {
   get ROS_PASSWORD() {
     return requireEnv('ROS_PASSWORD');
   },
-  /** Access ID field on the sign-in page. Key name in .env is Access_Id. */
+  /** Access ID field on the sign-in page. Read from ACCESS_ID in .env. */
   get ACCESS_ID() {
-    return requireEnv('Access_Id');
+    return requireEnv('ACCESS_ID');
   },
   get AZURE_DEVOPS_ORG() {
     return requireEnv('AZURE_DEVOPS_ORG');

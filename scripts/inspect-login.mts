@@ -16,7 +16,7 @@ if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 
 const stage = process.argv[2] ?? 'page';
 const BASE_URL = process.env.BASE_URL ?? '';
-const secrets = [process.env.ROS_USERNAME, process.env.ROS_PASSWORD, process.env.Access_Id].filter(
+const secrets = [process.env.ROS_USERNAME, process.env.ROS_PASSWORD, process.env.ACCESS_ID].filter(
   (s): s is string => !!s && s.length > 0,
 );
 
@@ -127,7 +127,7 @@ async function main() {
       // B: Access ID filled, username and password empty
       await page.goto(BASE_URL, { waitUntil: 'networkidle' });
       before = page.url();
-      await accessId.fill(process.env.Access_Id ?? '');
+      await accessId.fill(process.env.ACCESS_ID ?? '');
       await submit.click();
       await page.waitForLoadState('networkidle').catch(() => {});
       await page.waitForTimeout(1500); // inspection only
@@ -143,7 +143,7 @@ async function main() {
     if (stage === 'wrong') {
       await user.fill(process.env.ROS_USERNAME ?? '');
       await pass.fill('Not-The-Password-123!');
-      await accessId.fill(process.env.Access_Id ?? '');
+      await accessId.fill(process.env.ACCESS_ID ?? '');
       const before = page.url();
       await submit.click();
       await page.waitForLoadState('networkidle').catch(() => {});
@@ -159,7 +159,7 @@ async function main() {
     if (stage === 'valid') {
       await user.fill(process.env.ROS_USERNAME ?? '');
       await pass.fill(process.env.ROS_PASSWORD ?? '');
-      await accessId.fill(process.env.Access_Id ?? '');
+      await accessId.fill(process.env.ACCESS_ID ?? '');
       await submit.click();
       await page.waitForURL((u) => u.hostname !== loginHost, { timeout: 30000 }).catch(() => {});
       await page.waitForLoadState('networkidle').catch(() => {});
