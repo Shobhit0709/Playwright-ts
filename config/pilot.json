@@ -1,0 +1,71 @@
+{
+  "suite": 154914,
+  "source": "specs/154914/readiness.json",
+  "cases": [
+    {
+      "id": 154917,
+      "title": "Verify mandatory validation is displayed when workflow name is blank",
+      "verdict": "READY",
+      "flags": [
+        "login_only_step1"
+      ],
+      "complexity": "S",
+      "override": null
+    },
+    {
+      "id": 154916,
+      "title": "Verify user can create an Audit workflow as Draft with valid name, module and form",
+      "verdict": "READY",
+      "flags": [
+        "creates_data",
+        "login_only_step1"
+      ],
+      "complexity": "M",
+      "override": null
+    },
+    {
+      "id": 154921,
+      "title": "Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days",
+      "verdict": "READY",
+      "flags": [
+        "deletes_or_changes_data",
+        "login_only_step1"
+      ],
+      "complexity": "M",
+      "override": null
+    },
+    {
+      "id": 154922,
+      "title": "Verify severity threshold boundary values are validated in AI Submission Review rule",
+      "verdict": "READY",
+      "flags": [
+        "login_only_step1"
+      ],
+      "complexity": "S",
+      "override": null
+    },
+    {
+      "id": 154923,
+      "title": "Verify Score % trigger can be added with a threshold (score 80 or below)",
+      "verdict": "READY",
+      "flags": [
+        "deletes_or_changes_data",
+        "login_only_step1"
+      ],
+      "complexity": "M",
+      "override": null
+    },
+    {
+      "id": 154943,
+      "title": "Verify passing audit (all Yes, score 100%) does not create a work item",
+      "verdict": "READY",
+      "flags": [
+        "creates_data",
+        "depends_on_other_case",
+        "login_only_step1"
+      ],
+      "complexity": "M",
+      "override": null
+    }
+  ]
+}
