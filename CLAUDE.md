@@ -11,6 +11,23 @@ Playwright + TypeScript end-to-end tests for ROS (Restaurant Operating System).
 - `scripts/` - one-off and maintenance scripts.
 - `config/` - environment and tool configuration.
 
+## Commands
+
+- `npm test` - unit tests only (`tests/unit`, no browser).
+- `npm run e2e` - browser tests (setup + chromium). Excludes tests tagged `@single-attempt`.
+- `npm run e2e:single-attempt` - runs `@single-attempt` tests only, once, with no retries. Run it only when the user explicitly asks.
+- `npm run typecheck` - `tsc --noEmit` over the whole project.
+
+### @single-attempt tests
+
+Tests that would harm the environment if repeated (e.g. LOCAL-02, a wrong-password login that counts toward account lockout) are tagged `@single-attempt`. They are excluded from `npm test`, `npm run e2e` and any bare `npx playwright test`: their project exists only when `RUN_SINGLE_ATTEMPT=1`, which `npm run e2e:single-attempt` sets. Never run them with `--repeat-each` or retries, and never run them unless the user asks.
+
+- Fetch Azure DevOps test cases into markdown specs (read-only; needs `AZURE_DEVOPS_ORG`, `AZURE_DEVOPS_PROJECT`, `AZURE_DEVOPS_PAT` in `.env`):
+  - `npm run fetch -- --plan 128792 --suite 154914 --ids 154916-154920` (range or comma list)
+  - `npm run fetch -- --plan 128792 --suite 154914 --all` (whole suite)
+  - add `--dry-run` to print only IDs and titles and write nothing.
+  - Output: `specs/<suite>/TC-<id>.md` and `specs/<suite>/manifest.json`. Specs are committed; review WARNING lines (shared steps, unknown Steps XML) before automating a case.
+
 ## Writing tests
 
 - Locator order of preference: `getByTestId`, then `getByRole`, then `getByLabel`, then `getByText`.

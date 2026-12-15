@@ -15,8 +15,9 @@ test.describe('logged out', () => {
     await new DashboardPage(page).expectLoaded();
   });
 
-  // Makes one failed login attempt. Keep runs of this test to one per run to avoid account lockout.
-  test('[LOCAL-02] Wrong password shows an error and stays on the login page', async ({ page }) => {
+  // Makes one failed login attempt, which counts toward account lockout.
+  // Tagged @single-attempt: excluded from normal runs; run only with `npm run e2e:single-attempt`.
+  test('[LOCAL-02] Wrong password shows an error and stays on the login page', { tag: '@single-attempt' }, async ({ page }) => {
     const login = new LoginPage(page);
     await login.goto();
     await login.login(env.ROS_USERNAME, 'Not-The-Password-123!', env.ACCESS_ID);

@@ -3,13 +3,23 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test --project=unit",
+    "e2e": "playwright test --project=chromium",
+    "e2e:single-attempt": "tsx scripts/run-single-attempt.ts",
+    "fetch": "tsx scripts/fetch-testcases.ts",
+    "typecheck": "tsc --noEmit"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "fast-xml-parser": "^5.12.1",
+    "htmlparser2": "^12.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
   }
 }

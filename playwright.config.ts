@@ -4,6 +4,14 @@ import { env } from './utils/env';
 export const STORAGE_STATE = '.auth/user.json';
 
 /**
+ * Tests tagged @single-attempt (e.g. a wrong-password login that counts toward account lockout)
+ * are excluded from every normal run. Their project exists only when RUN_SINGLE_ATTEMPT=1,
+ * which `npm run e2e:single-attempt` sets. That project never retries.
+ */
+const SINGLE_ATTEMPT = /@single-attempt/;
+const runSingleAttempt = process.env.RUN_SINGLE_ATTEMPT === '1';
+
+/**
  * See https://playwright.dev/docs/test-configuration.
  */
 export default defineConfig({
@@ -22,6 +30,10 @@ export default defineConfig({
 
   projects: [
     {
+      name: 'unit',
+      testDir: './tests/unit',
+    },
+    {
       name: 'setup',
       testMatch: /auth\.setup\.ts/,
     },
@@ -31,7 +43,24 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
         storageState: STORAGE_STATE,
       },
+      testIgnore: /unit\//,
+      grepInvert: SINGLE_ATTEMPT,
       dependencies: ['setup'],
     },
+    ...(runSingleAttempt
+      ? [
+          {
+            name: 'single-attempt',
+            use: {
+              ...devices['Desktop Chrome'],
+              storageState: STORAGE_STATE,
+            },
+            testIgnore: /unit\//,
+            grep: SINGLE_ATTEMPT,
+            retries: 0,
+            dependencies: ['setup'],
+          },
+        ]
+      : []),
   ],
 });
