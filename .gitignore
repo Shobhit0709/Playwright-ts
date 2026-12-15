@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Auth state
+.auth/
+/playwright/.auth/
+
+# Playwright output
+test-results/
+playwright-report/
+/blob-report/
+/playwright/.cache/
