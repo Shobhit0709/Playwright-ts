@@ -6,8 +6,8 @@ Reviewed on 2026-12-15. Scope: TC-154947 to TC-154963, TC-154965 to TC-154967 an
 
 | Verdict | Cases |
 |---|---|
-| READY | 7 |
-| NEEDS_CLARIFICATION | 41 |
+| READY | 6 |
+| NEEDS_CLARIFICATION | 42 |
 | NOT_PLAYWRIGHT | 7 |
 | BLOCKED | 6 |
 | OUTDATED | 0 |
@@ -17,7 +17,6 @@ Reviewed on 2026-12-15. Scope: TC-154947 to TC-154963, TC-154965 to TC-154967 an
 
 | ID | Title | Reason | Flags | Complexity |
 |---|---|---|---|---|
-| 154916 | Verify user can create an Audit workflow as Draft with valid name, module and form | Step 4: module, form and name are given in Test Data and the expected result (Draft, v1, listed in Workflows) is verifiable; use a unique name suffix to avoid duplicates. | creates_data, login_only_step1 | M |
 | 154917 | Verify mandatory validation is displayed when workflow name is blank | Step 4: blank name and Save must show a required-field message and not save; single validation on one screen. | login_only_step1 | S |
 | 154921 | Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days | Step 4: rule, severity >= 50 and history 180 days are given in Test Data and step 5 "Rule persists after reopening the workflow" is verifiable; use a Draft workflow created by the test with a unique name. | deletes_or_changes_data, login_only_step1 | M |
 | 154922 | Verify severity threshold boundary values are validated in AI Submission Review rule | Steps 4-5: values to enter are listed (0, 1, 99, 100 accepted; -1, 101 and abc rejected with a validation message), nothing is saved; needs a Draft workflow to open. | login_only_step1 | S |
@@ -29,6 +28,7 @@ Reviewed on 2026-12-15. Scope: TC-154947 to TC-154963, TC-154965 to TC-154967 an
 
 | ID | Title | Reason | Flags | Complexity |
 |---|---|---|---|---|
+| 154916 (override by Shobhit) | Verify user can create an Audit workflow as Draft with valid name, module and form | Override by Shobhit (2026-12-15): Case says to select module and form in the New Workflow dialog; the QA dialog has Name, App, Status, SLA, Location scope and Lifecycle statuses, with no Form field and no DD_Foodquality. Ask the case author where the form is chosen. | creates_data, login_only_step1 | M |
 | 154918 | Verify workflow name accepts minimum (1 char) and maximum allowed characters and rejects above maximum | Steps 5 and 6: what is the maximum allowed name length, and is above-maximum entry blocked or does it show a message (and what text)? | creates_data, login_only_step1 | M |
 | 154919 | Verify duplicate workflow name is handled when creating a workflow | Step 4: "A duplicate-name validation is shown or the behavior defined by the requirement is observed" is not a single result; what exactly happens on a duplicate name, and which existing workflow should be used? | depends_on_other_case, login_only_step1 | M |
 | 154920 | Verify audit form dropdown lists only forms available to the Audit module and is mandatory | Step 4: "Audit forms are listed" does not say which forms must appear or not appear; which forms are expected, and what is the required-field message in step 5? | login_only_step1 | S |
@@ -100,12 +100,11 @@ _None._
 
 ## Suggested pilot order
 
-Only 7 READY cases exist, so the list has 7 entries.
+Only 6 READY cases remain after the override on 154916 (now NEEDS_CLARIFICATION), so the list has 6 entries.
 
 1. 154917, Verify mandatory validation is displayed when workflow name is blank, single validation on one screen with no data created.
 2. 154922, Verify severity threshold boundary values are validated in AI Submission Review rule, validation only and nothing is saved.
 3. 154953, Verify required validation prevents submitting an incomplete audit and no work item is created, single validation with nothing submitted.
-4. 154916, Verify user can create an Audit workflow as Draft with valid name, module and form, creates one record with a unique name.
-5. 154921, Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days, changes one Draft workflow.
-6. 154923, Verify Score % trigger can be added with a threshold (score 80 or below), changes one Draft workflow.
-7. 154943, Verify passing audit (all Yes, score 100%) does not create a work item, submits an audit and relies on the prerequisite published workflow.
+4. 154921, Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days, changes one Draft workflow.
+5. 154923, Verify Score % trigger can be added with a threshold (score 80 or below), changes one Draft workflow.
+6. 154943, Verify passing audit (all Yes, score 100%) does not create a work item, submits an audit and relies on the prerequisite published workflow.
