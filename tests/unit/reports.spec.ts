@@ -28,6 +28,7 @@ const generate = (): GenerateReport => ({
   testTitle: '[TC-900001] Sample case title',
   policyFindings: [],
   notes: ['Assumed the first location in the list.'],
+  openQuestions: [],
 });
 const run = (n: number, status: 'passed' | 'failed' = 'passed') =>
   status === 'passed'
@@ -72,6 +73,19 @@ test.describe('generate report', () => {
     expect(validateGenerateReport({ ...generate(), testTitle: '[TC-1] Other' }).join()).toMatch(/same case id/);
     expect(validateGenerateReport({ ...generate(), files: { test: 'C:/abs/x.spec.ts', page: null } }).join()).toMatch(/relative/);
     expect(validateGenerateReport({ ...generate(), files: { test: '../x.spec.ts', page: null } }).join()).toMatch(/relative/);
+  });
+  test('skipped with open questions: no test file, no title, questions recorded', () => {
+    const r = { ...generate(), status: 'skipped', reason: 'Open questions', files: { test: null, page: null }, testTitle: null, openQuestions: ['Which location is used in step 3?'] };
+    expect(validateGenerateReport(r)).toEqual([]);
+    expect(validateGenerateReport({ ...r, files: { test: 'tests/sample/a.spec.ts', page: null } }).join()).toMatch(/writes no test/);
+  });
+  test('generated needs a test file and title, and no open questions', () => {
+    expect(validateGenerateReport({ ...generate(), files: { test: null, page: null } }).join()).toMatch(/files\.test is required/);
+    expect(validateGenerateReport({ ...generate(), testTitle: null }).join()).toMatch(/testTitle is required/);
+    expect(validateGenerateReport({ ...generate(), openQuestions: ['Which one?'] }).join()).toMatch(/no open questions/);
+    expect(validateGenerateReport({ ...generate(), openQuestions: [''] }).join()).toMatch(/openQuestions must be/);
+    const { openQuestions: _omit, ...without } = generate();
+    expect(validateGenerateReport(without).join()).toMatch(/openQuestions must be/);
   });
   test('bad hash8', () => expect(validateGenerateReport({ ...generate(), hash8: 'XYZ' }).join()).toMatch(/hash8/));
 });

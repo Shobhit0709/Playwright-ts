@@ -28,12 +28,19 @@ export interface GenerateReport {
   status: 'generated' | 'skipped' | 'failed';
   /** Why it was skipped or failed; required unless generated. */
   reason?: string;
-  files: { test: string; page: string | null };
-  testTitle: string;
+  /** Files written. For "skipped" no test is written, so `test` is null. */
+  files: { test: string | null; page: string | null };
+  /** "[TC-<id>] ..."; null when no test was written. */
+  testTitle: string | null;
   /** Policy findings in the generated files; must be empty for status "generated". */
   policyFindings: PolicyFinding[];
   /** Assumptions the generator made, for the human reviewer. */
   notes: string[];
+  /**
+   * Questions for the case author or reviewer: an unclear step or expected result, or a contradiction with
+   * knowledge/ros-ui-notes.md. The generator never guesses: with any open question it writes no test (status "skipped").
+   */
+  openQuestions: string[];
 }
 
 export type RunStatus = 'passed' | 'failed' | 'timedOut' | 'skipped';
@@ -145,14 +152,20 @@ export function validateGenerateReport(r: unknown): string[] {
   if (r.status !== 'generated' && !isStr(r.reason)) errors.push('reason is required when status is not "generated"');
   if (!isObj(r.files)) errors.push('files must be an object');
   else {
-    checkRelative(r.files.test, 'files.test', errors);
+    if (r.files.test !== null) checkRelative(r.files.test, 'files.test', errors);
     if (r.files.page !== null) checkRelative(r.files.page, 'files.page', errors);
+    if (r.status === 'generated' && r.files.test === null) errors.push('files.test is required when status is "generated"');
+    if (r.status === 'skipped' && r.files.test !== null) errors.push('a skipped case writes no test: files.test must be null');
   }
-  if (!isStr(r.testTitle) || !/^\[(TC-\d+|LOCAL-\d+)\] \S/.test(r.testTitle)) errors.push('testTitle must start with "[TC-<id>] "');
+  if (r.testTitle === null) {
+    if (r.status === 'generated') errors.push('testTitle is required when status is "generated"');
+  } else if (!isStr(r.testTitle) || !/^\[(TC-\d+|LOCAL-\d+)\] \S/.test(r.testTitle)) errors.push('testTitle must start with "[TC-<id>] "');
   else if (isInt(r.caseId) && !r.testTitle.startsWith(`[TC-${r.caseId}] `)) errors.push('testTitle must start with the same case id as caseId');
   checkFindings(r.policyFindings, 'policyFindings', errors);
   if (r.status === 'generated' && Array.isArray(r.policyFindings) && r.policyFindings.length > 0) errors.push('a generated test must have no policy findings');
   if (!Array.isArray(r.notes) || r.notes.some((n) => typeof n !== 'string')) errors.push('notes must be an array of strings');
+  if (!Array.isArray(r.openQuestions) || r.openQuestions.some((q) => !isStr(q))) errors.push('openQuestions must be an array of non-empty strings');
+  else if (r.status === 'generated' && r.openQuestions.length > 0) errors.push('a generated test must have no open questions: with an open question no test is written');
   return [...errors, ...findSecrets(r)];
 }
 

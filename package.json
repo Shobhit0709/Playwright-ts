@@ -8,10 +8,12 @@
     "e2e": "playwright test --project=chromium",
     "e2e:single-attempt": "tsx scripts/run-single-attempt.ts",
     "fetch": "tsx scripts/sync-testcases.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node node_modules/typescript/lib/tsc.js --noEmit",
     "sync": "tsx scripts/sync-testcases.ts",
     "stale": "tsx scripts/stale-tests.ts",
-    "readiness:check": "tsx scripts/readiness-check.ts"
+    "readiness:check": "tsx scripts/readiness-check.ts",
+    "generate:precheck": "tsx scripts/generate-precheck.ts",
+    "pageobjects:check": "tsx scripts/pageobjects-check.ts"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +25,7 @@
     "fast-xml-parser": "^5.12.1",
     "htmlparser2": "^12.0.0",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "typescript-js": "npm:typescript@^5.9.3"
   }
 }
