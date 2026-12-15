@@ -59,10 +59,14 @@ The `readiness-reviewer` subagent (`.claude/agents/readiness-reviewer.md`) reads
 - `specHash` is the case's `contentHash` from `state.json` at review time. If it no longer matches, the entry is OUTDATED and is re-reviewed on the next run.
 - After every review run `npm run readiness:check` (`-- --allow-unreviewed` for partial runs, `-- --suite <id>` when several suites exist). It checks: one verdict per case, counts add up to the suite size, every reason non-empty and one line, valid flags and complexity, `readiness.md` counts match the json, and no override was lost or changed compared with the last committed `readiness.json` (or `--baseline <file>`). It exits 1 on any error. If the agent changed anything other than the two readiness files (check `git status`), stop and tell the user.
 
+## Structure
+
+See `docs/STRUCTURE.md` for the folder map, the steps (what each reads and writes) and the report shapes. Rules that scripts enforce are in `config/policy.json`; examples for generated code are in `templates/`.
+
 ## Writing tests
 
-- Locator order of preference: `getByTestId`, then `getByRole`, then `getByLabel`, then `getByText`.
-- No XPath. No hard waits (`waitForTimeout`, `setTimeout`, sleeps).
+- Locator rules, banned patterns and title and source-comment formats are defined in `config/policy.json` (enforced by scripts). Do not duplicate them here.
+- Order in one line: `getByTestId`, `getByRole`, `getByLabel`, `getByText`; `getByPlaceholder` is a last resort and needs a comment explaining why no role or label exists.
 - Use web-first assertions (`await expect(locator).toBeVisible()`, `toHaveText`, etc.), not manual checks on values read from the page.
 - Tests must be independent: no reliance on run order or state left by another test. Each test sets up its own data.
 - Put page interactions in page objects in `pages/`; keep specs focused on steps and assertions. Shared code goes in `utils/`.

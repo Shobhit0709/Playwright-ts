@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "note": "Rules the generate/verify/heal scripts enforce. Pattern strings are JavaScript regular expressions applied to test and page-object source, one line at a time (comments are skipped).",
+  "locators": {
+    "preferenceOrder": ["getByTestId", "getByRole", "getByLabel", "getByText"],
+    "allowed": ["getByTestId", "getByRole", "getByLabel", "getByText"],
+    "structural": ["frameLocator", "filter", "first", "last", "nth", "and", "or", "locator"],
+    "structuralNote": "locator() takes CSS for structure only (an iframe src, tbody, a dialog container); never for text, position or XPath. Each use should have a reason in a nearby comment.",
+    "lastResort": ["getByPlaceholder"],
+    "lastResortNote": "getByPlaceholder is a last resort: allowed only with a comment explaining why no role or label exists. getByAltText and getByTitle are not allowed."
+  },
+  "bannedPatterns": [
+    { "id": "hard-wait", "pattern": "\\bwaitForTimeout\\s*\\(", "message": "No hard waits: use a web-first assertion or an auto-waiting action." },
+    { "id": "sleep", "pattern": "\\bsetTimeout\\s*\\(|\\bsleep\\s*\\(", "message": "No sleeps or timers in tests." },
+    { "id": "xpath", "pattern": "xpath\\s*=|locator\\s*\\(\\s*['\"`]\\s*(//|\\.//|\\(//)", "message": "No XPath." },
+    { "id": "test-skip", "pattern": "\\btest\\.skip\\b|\\bit\\.skip\\b|\\btest\\.describe\\.skip\\b", "message": "Never skip a test; leave it failing and write a bug draft." },
+    { "id": "test-fixme", "pattern": "\\btest\\.fixme\\b", "message": "Never mark a test fixme; leave it failing and write a bug draft." },
+    { "id": "test-only", "pattern": "\\btest\\.only\\b|\\btest\\.describe\\.only\\b", "message": "test.only must not be committed." },
+    { "id": "pause", "pattern": "\\bpage\\.pause\\s*\\(", "message": "No debugger pauses." }
+  ],
+  "testTitle": {
+    "pattern": "^\\[(TC-\\d+|LOCAL-\\d+)\\] \\S.*$",
+    "example": "[TC-154917] Mandatory validation is displayed when workflow name is blank"
+  },
+  "sourceComment": {
+    "pattern": "^// source: TC-(\\d+) rev (\\d+) hash ([0-9a-f]{8})$",
+    "required": true,
+    "appliesTo": "every test generated from an Azure case (not LOCAL-xx tests)",
+    "hashSource": "first 8 characters of contentHash in specs/<suite>/state.json"
+  },
+  "assertions": {
+    "webFirstOnly": true,
+    "bannedManualChecks": "expect(await locator.textContent()) and similar: read-then-compare instead of expect(locator).toHaveText(...)",
+    "bannedPatterns": [
+      { "id": "manual-text-check", "pattern": "expect\\s*\\(\\s*await\\s+[^)]*\\.(textContent|innerText|isVisible|inputValue|getAttribute)\\s*\\(", "message": "Use a web-first assertion on the locator, not a value read from the page." }
+    ]
+  },
+  "createdData": {
+    "namePrefix": "AUTO-",
+    "helper": "utils/unique-name.ts (uniqueName)"
+  },
+  "verify": {
+    "runsPerVerify": 3,
+    "separateRuns": true,
+    "retries": 0,
+    "note": "A case passes verify only when all 3 separate runs pass. Mixed results are FLAKY, never PASS."
+  },
+  "singleAttempt": {
+    "tag": "@single-attempt",
+    "command": "npm run e2e:single-attempt",
+    "neverRepeat": true,
+    "runOnlyWhenUserAsks": true,
+    "note": "Tests that would harm the environment if repeated (for example a wrong-password login) get this tag and are never run by verify."
+  },
+  "heal": {
+    "mayChange": ["locator", "wait", "test-data"],
+    "mustNotChange": ["assertion", "expected-result", "title", "source-comment"],
+    "onAppMismatch": "Leave the test failing and write a bug draft in bugs/."
+  },
+  "paths": {
+    "suiteMap": "config/suite-map.json",
+    "pilot": "config/pilot.json",
+    "reports": { "generate": "reports/generate/", "verify": "reports/verify/", "heal": "reports/heal/" }
+  }
+}
