@@ -2,8 +2,8 @@
   "plan": 128792,
   "suite": 154914,
   "suiteName": "Unified plan and Action center",
-  "updatedAt": "2026-12-15T09:39:01.880Z",
-  "count": 5,
+  "updatedAt": "2026-12-15T09:56:24.496Z",
+  "count": 109,
   "cases": [
     {
       "id": 154916,
@@ -63,6 +63,1358 @@
       "file": "TC-154920.md",
       "rev": 1,
       "fetchedAt": "2026-12-15T09:38:59.390Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154921,
+      "title": "Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days",
+      "file": "TC-154921.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154922,
+      "title": "Verify severity threshold boundary values are validated in AI Submission Review rule",
+      "file": "TC-154922.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154923,
+      "title": "Verify Score % trigger can be added with a threshold (score 80 or below)",
+      "file": "TC-154923.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154924,
+      "title": "Verify Score % rule boundary values 0, 1, 79, 80, 81, 99, 100, 101",
+      "file": "TC-154924.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154926,
+      "title": "Verify each trigger rule type available in the rule selector can be added to a workflow",
+      "file": "TC-154926.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154925,
+      "title": "Verify a workflow can contain multiple triggers (AI Submission Review and Score %) together",
+      "file": "TC-154925.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154927,
+      "title": "Verify Ticket step can be added to a workflow with required configuration",
+      "file": "TC-154927.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154928,
+      "title": "Verify Audit step can be added to a workflow with required configuration",
+      "file": "TC-154928.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154929,
+      "title": "Verify Quiz step can be added to a workflow with required configuration",
+      "file": "TC-154929.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154930,
+      "title": "Verify Knowledge step can be added to a workflow with required configuration",
+      "file": "TC-154930.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154931,
+      "title": "Verify General Task step can be added to a workflow with required configuration",
+      "file": "TC-154931.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154932,
+      "title": "Verify Corrective Action step can be added to a workflow with required configuration",
+      "file": "TC-154932.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154933,
+      "title": "Verify Training step can be added to a workflow with required configuration",
+      "file": "TC-154933.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154934,
+      "title": "Verify Assessment step can be added to a workflow with required configuration",
+      "file": "TC-154934.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154935,
+      "title": "Verify sequential steps can be configured and a non-sequential step is shown as parallel",
+      "file": "TC-154935.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154936,
+      "title": "Verify step reorder, edit and delete in a Draft workflow",
+      "file": "TC-154936.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154937,
+      "title": "Verify publishing a workflow makes it Active and publishing an edit creates a new version",
+      "file": "TC-154937.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154938,
+      "title": "Verify activate/deactivate toggle: inactive workflow does not generate work items",
+      "file": "TC-154938.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154939,
+      "title": "Verify workflow list columns, filters and search",
+      "file": "TC-154939.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154940,
+      "title": "Verify closed-loop option can be enabled on a workflow",
+      "file": "TC-154940.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154941,
+      "title": "Verify unauthorized user cannot access workflow configuration",
+      "file": "TC-154941.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154942,
+      "title": "Verify failing audit submission on web creates a work item with all configured steps",
+      "file": "TC-154942.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154943,
+      "title": "Verify passing audit (all Yes, score 100%) does not create a work item",
+      "file": "TC-154943.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154944,
+      "title": "Verify Score % rule fires at boundary score 80 and does not fire at 81",
+      "file": "TC-154944.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154945,
+      "title": "Verify AI Submission Review fires only when severity >= 50",
+      "file": "TC-154945.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154946,
+      "title": "Verify results screen displays Rules checked with severity, reason and timestamp",
+      "file": "TC-154946.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154947,
+      "title": "Verify work item header details (title, rule, location, owner, priority, SLA, due, age)",
+      "file": "TC-154947.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154948,
+      "title": "Verify work item Activity Trail records the firing rule and location",
+      "file": "TC-154948.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154949,
+      "title": "Verify repeat failing audit at same location and form joins existing open work item",
+      "file": "TC-154949.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154950,
+      "title": "Verify failing audit at a different location creates a separate work item",
+      "file": "TC-154950.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154951,
+      "title": "Verify 180-day look-back history is applied by the AI Submission Review rule",
+      "file": "TC-154951.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154952,
+      "title": "Verify work item is not created when audit is saved as draft/in progress",
+      "file": "TC-154952.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154953,
+      "title": "Verify required validation prevents submitting an incomplete audit and no work item is created",
+      "file": "TC-154953.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154954,
+      "title": "Verify Approve, Reject and Flag actions on a Pending Approval work item",
+      "file": "TC-154954.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154955,
+      "title": "Verify steps are assigned to the configured assignee (Location Manager) after approval",
+      "file": "TC-154955.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154956,
+      "title": "Verify Ticket step: create/open ticket and close it to complete the step",
+      "file": "TC-154956.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154957,
+      "title": "Verify Audit step: start and submit the linked audit completes the step",
+      "file": "TC-154957.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154958,
+      "title": "Verify Quiz step completes after submitting the quiz regardless of passing score as configured",
+      "file": "TC-154958.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154959,
+      "title": "Verify Quiz question types validation (unanswered, invalid ranking, invalid date)",
+      "file": "TC-154959.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154960,
+      "title": "Verify Knowledge step completes only after the article is opened and read",
+      "file": "TC-154960.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154961,
+      "title": "Verify General Task step requires root cause and Mark Complete",
+      "file": "TC-154961.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154962,
+      "title": "Verify Corrective Action step completes after answering the items",
+      "file": "TC-154962.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154963,
+      "title": "Verify Training step completes after required viewing time and Complete action",
+      "file": "TC-154963.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154964,
+      "title": "Verify Assessment step flow: evaluator stages and employee sign-off",
+      "file": "TC-154964.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154965,
+      "title": "Verify sequential step cannot be started before the previous sequential step is done",
+      "file": "TC-154965.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154966,
+      "title": "Verify work item progress counter, status and Closed state after all steps are complete",
+      "file": "TC-154966.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154967,
+      "title": "Verify Add Step, reorder and delete step in a work item",
+      "file": "TC-154967.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154968,
+      "title": "Verify failing audit submitted from Android app creates a work item",
+      "file": "TC-154968.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154969,
+      "title": "Verify failing audit submitted from iOS app creates a work item",
+      "file": "TC-154969.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154970,
+      "title": "Verify passing audit submitted from Android app does not create a work item",
+      "file": "TC-154970.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154971,
+      "title": "Verify passing audit submitted from iOS app does not create a work item",
+      "file": "TC-154971.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154972,
+      "title": "Verify work item list and details UI on Android Audit app",
+      "file": "TC-154972.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154973,
+      "title": "Verify work item list and details UI on iOS Audit app",
+      "file": "TC-154973.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154974,
+      "title": "Verify Quiz step submission from Quiz app on Android",
+      "file": "TC-154974.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154975,
+      "title": "Verify Quiz step submission from Quiz app on iOS",
+      "file": "TC-154975.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154976,
+      "title": "Verify Assessment step submission from People app on Android",
+      "file": "TC-154976.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154977,
+      "title": "Verify Assessment step submission from People app on iOS",
+      "file": "TC-154977.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154978,
+      "title": "Verify Training step submission from People app on Android",
+      "file": "TC-154978.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154979,
+      "title": "Verify Training step submission from People app on iOS",
+      "file": "TC-154979.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154980,
+      "title": "Verify Audit step submission from Audit app on Android",
+      "file": "TC-154980.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154981,
+      "title": "Verify Audit step submission from Audit app on iOS",
+      "file": "TC-154981.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154982,
+      "title": "Verify Ticket step submission from Desk app on Android",
+      "file": "TC-154982.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154983,
+      "title": "Verify Ticket step submission from Desk app on iOS",
+      "file": "TC-154983.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154984,
+      "title": "Verify Knowledge step opens and completes from every app on Android",
+      "file": "TC-154984.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154985,
+      "title": "Verify Knowledge step opens and completes from every app on iOS",
+      "file": "TC-154985.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154986,
+      "title": "Verify General Task and Corrective Action steps on Android",
+      "file": "TC-154986.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154987,
+      "title": "Verify General Task and Corrective Action steps on iOS",
+      "file": "TC-154987.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154988,
+      "title": "Verify web notification is received when a work item/step is assigned",
+      "file": "TC-154988.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154989,
+      "title": "Verify web notification deeplink for a logged-out user redirects after login",
+      "file": "TC-154989.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154990,
+      "title": "Verify push notification on Android when a work item step is assigned",
+      "file": "TC-154990.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154991,
+      "title": "Verify Android notification deeplink when the app is killed",
+      "file": "TC-154991.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154992,
+      "title": "Verify Android notification deeplink when user is logged out or is a different user",
+      "file": "TC-154992.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154993,
+      "title": "Verify Android in-app notification list opens the correct step and marks it read",
+      "file": "TC-154993.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154994,
+      "title": "Verify push notification on iOS when a work item step is assigned",
+      "file": "TC-154994.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154995,
+      "title": "Verify iOS notification deeplink when the app is killed",
+      "file": "TC-154995.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154996,
+      "title": "Verify iOS notification deeplink when user is logged out or is a different user",
+      "file": "TC-154996.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154997,
+      "title": "Verify iOS in-app notification list opens the correct step and marks it read",
+      "file": "TC-154997.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 154999,
+      "title": "Verify MDR on Android shows work items only for the registered locations",
+      "file": "TC-154999.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155000,
+      "title": "Verify MDR on iOS shows work items only for the registered locations",
+      "file": "TC-155000.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155003,
+      "title": "Verify registering an additional location in MDR makes its work items visible",
+      "file": "TC-155003.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155006,
+      "title": "Verify pin user sees only own pin-specific data on the Audit app work item screen (Android)",
+      "file": "TC-155006.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155007,
+      "title": "Verify pin user sees only own pin-specific data on the Audit app work item screen (iOS)",
+      "file": "TC-155007.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155008,
+      "title": "Verify pin user with invalid or empty PIN cannot access the work item screen",
+      "file": "TC-155008.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155009,
+      "title": "Verify step assigned to a pin user is shown and can be completed from the Audit app",
+      "file": "TC-155009.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155010,
+      "title": "Verify pin user cannot see steps assigned to other users",
+      "file": "TC-155010.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155011,
+      "title": "Verify session timeout during work item step submission shows login and preserves nothing unsaved",
+      "file": "TC-155011.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155014,
+      "title": "Verify work item data persists after refresh and re-login",
+      "file": "TC-155014.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155015,
+      "title": "Verify updated workflow v2 applies only to new audits while existing work items keep v1",
+      "file": "TC-155015.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155016,
+      "title": "Verify resubmitting the same audit at the same location while the work item is open joins the existing work item and does not create a new work item",
+      "file": "TC-155016.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155017,
+      "title": "Verify no duplicate steps are generated for still-open steps when the same audit is resubmitted on the same location",
+      "file": "TC-155017.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155018,
+      "title": "Verify new copies are generated only for completed steps when the same audit is resubmitted while the work item is open",
+      "file": "TC-155018.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155019,
+      "title": "Verify the activity trail shows the joined audit number and counts of steps added and still open",
+      "file": "TC-155019.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155020,
+      "title": "Verify repeated resubmissions (three times) do not multiply open steps or duplicate previously added copies",
+      "file": "TC-155020.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155021,
+      "title": "Verify passing resubmission (all Yes) at the same location while the work item is open adds no steps",
+      "file": "TC-155021.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155022,
+      "title": "Verify resubmission for a different form or a different location does not join the open work item",
+      "file": "TC-155022.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155023,
+      "title": "Verify copied steps keep the configured assignee, step type and sequential order",
+      "file": "TC-155023.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155024,
+      "title": "Verify editing a submitted audit from the Summary report on Android and resubmitting with failing answers joins the open work item without duplicate steps",
+      "file": "TC-155024.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155025,
+      "title": "Verify editing an audit from the Summary report on Android and changing to passing answers does not add steps to the open work item",
+      "file": "TC-155025.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155026,
+      "title": "Verify editing an audit from the Summary report on Android copies only completed steps when the work item has completed and open steps",
+      "file": "TC-155026.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155027,
+      "title": "Verify discarding or cancelling an audit edit from the Summary report on Android makes no change to the work item",
+      "file": "TC-155027.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155028,
+      "title": "Verify editing a submitted audit from the Summary report on iOS and resubmitting with failing answers joins the open work item without duplicate steps",
+      "file": "TC-155028.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155029,
+      "title": "Verify editing an audit from the Summary report on iOS and changing to passing answers does not add steps to the open work item",
+      "file": "TC-155029.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155030,
+      "title": "Verify editing an audit from the Summary report on iOS copies only completed steps when the work item has completed and open steps",
+      "file": "TC-155030.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "warnings": [],
+      "descriptionLabels": [
+        "Prerequisite",
+        "Test Data"
+      ],
+      "removedAt": null
+    },
+    {
+      "id": 155031,
+      "title": "Verify discarding or cancelling an audit edit from the Summary report on iOS makes no change to the work item",
+      "file": "TC-155031.md",
+      "rev": 1,
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
       "warnings": [],
       "descriptionLabels": [
         "Prerequisite",

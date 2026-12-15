@@ -2,7 +2,7 @@
   "plan": 128792,
   "suite": 154914,
   "hashVersion": 1,
-  "updatedAt": "2026-12-15T09:39:01.880Z",
+  "updatedAt": "2026-12-15T09:56:24.496Z",
   "cases": {
     "154916": {
       "rev": 1,
@@ -190,6 +190,3734 @@
           {
             "action": "Save without selecting a form",
             "expected": "A required-field validation is displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154921": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:55.487Z",
+      "contentHash": "3852637eab5d126995b815e952369e9ce4f4f5f8ea221d2901792f7b91abd45f",
+      "title": "Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Rule: AI Submission Review; Severity >= 50; History: 180 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open an existing Draft workflow",
+            "expected": "Workflow editor opens"
+          },
+          {
+            "action": "Add rule AI Submission Review, set severity >= 50 and history 180 days",
+            "expected": "Rule is displayed with the configured values"
+          },
+          {
+            "action": "Save",
+            "expected": "Rule persists after reopening the workflow"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154922": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:55.88Z",
+      "contentHash": "2f6972d8fc18f8d3c2a840ab0bd03a35e0f7015da4a1ee2af874dc1e6395323a",
+      "title": "Verify severity threshold boundary values are validated in AI Submission Review rule",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify severity threshold boundary values are validated in AI Submission Review rule",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Severity: -1, 0, 1, 49, 50, 99, 100, 101, abc",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and add AI Submission Review rule",
+            "expected": "Rule editor opens"
+          },
+          {
+            "action": "Enter 0, 1, 99, 100",
+            "expected": "Values accepted"
+          },
+          {
+            "action": "Enter -1, 101 and abc",
+            "expected": "Values rejected with a validation message"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154923": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:56.3Z",
+      "contentHash": "f330d66be00f1d6c30dc88fe76f84d943494f4ea3966631deb5a6f05883ed38c",
+      "title": "Verify Score % trigger can be added with a threshold (score 80 or below)",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Score % trigger can be added with a threshold (score 80 or below)",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Rule: Score %; Operator: <=; Value: 80",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and add a Score % rule",
+            "expected": "Rule editor opens"
+          },
+          {
+            "action": "Configure score <= 80 and save",
+            "expected": "Rule is saved and shown in the workflow with its condition"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154924": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:56.707Z",
+      "contentHash": "b83fdab44d55e7264fa947f4210ffab1ad7afb85f912e16909fa31fd98309c3c",
+      "title": "Verify Score % rule boundary values 0, 1, 79, 80, 81, 99, 100, 101",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Score % rule boundary values 0, 1, 79, 80, 81, 99, 100, 101",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Score: 0,1,79,80,81,99,100,101,-1",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Add a Score % rule",
+            "expected": "Rule editor opens"
+          },
+          {
+            "action": "Enter each boundary value in the valid range",
+            "expected": "Values 0-100 accepted"
+          },
+          {
+            "action": "Enter -1 and 101",
+            "expected": "Values rejected with validation message"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154925": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:57.077Z",
+      "contentHash": "69be28bb6f9aac7e973e60dfc82f3ad8dfc284bb14d5287db4ed7ade9f647fbb",
+      "title": "Verify a workflow can contain multiple triggers (AI Submission Review and Score %) together",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify a workflow can contain multiple triggers (AI Submission Review and Score %) together",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Rules: AI Review >=50; Score <=80",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Add both rules to the same workflow and save",
+            "expected": "Both rules are listed and Rules count shows 2"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154926": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:57.48Z",
+      "contentHash": "4c6b0f60cdde6485cdbd6da815956922f8a891e19b72377a031318d2464855df",
+      "title": "Verify each trigger rule type available in the rule selector can be added to a workflow",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify each trigger rule type available in the rule selector can be added to a workflow",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "All rule types listed in the selector",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the add-rule selector in a Draft workflow",
+            "expected": "All supported trigger types are listed"
+          },
+          {
+            "action": "Add each rule type one by one with valid values",
+            "expected": "Each rule is saved and displayed without error"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154927": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:57.933Z",
+      "contentHash": "3f1d324163d1dae03e88bac33823a4245efa35d96e3cc7f278dd3360ad9eee21",
+      "title": "Verify Ticket step can be added to a workflow with required configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Ticket step can be added to a workflow with required configuration",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Step type: Ticket; Assignee: Location Manager; Due: 7 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and click Add Step",
+            "expected": "Step type list is displayed"
+          },
+          {
+            "action": "Select Ticket, configure its mandatory fields and assignee, then save",
+            "expected": "Step is added in sequence order and shown in the steps list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154928": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:58.47Z",
+      "contentHash": "4cb3ca50dcd53b50024a379565ed433695bdb77188eba2e24e145f7ffd6b27b1",
+      "title": "Verify Audit step can be added to a workflow with required configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Audit step can be added to a workflow with required configuration",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Step type: Audit; Assignee: Location Manager; Due: 7 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and click Add Step",
+            "expected": "Step type list is displayed"
+          },
+          {
+            "action": "Select Audit, configure its mandatory fields and assignee, then save",
+            "expected": "Step is added in sequence order and shown in the steps list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154929": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:58.797Z",
+      "contentHash": "908d2cd962b13a2dfee12de24ba164f323846232ee91cff69ca0dfc899553369",
+      "title": "Verify Quiz step can be added to a workflow with required configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Quiz step can be added to a workflow with required configuration",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Step type: Quiz; Assignee: Location Manager; Due: 7 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and click Add Step",
+            "expected": "Step type list is displayed"
+          },
+          {
+            "action": "Select Quiz, configure its mandatory fields and assignee, then save",
+            "expected": "Step is added in sequence order and shown in the steps list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154930": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:59.127Z",
+      "contentHash": "55b503b430701b2b6be470870f2c4a0c689bed85186fcdfa40843f078336c322",
+      "title": "Verify Knowledge step can be added to a workflow with required configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Knowledge step can be added to a workflow with required configuration",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Step type: Knowledge; Assignee: Location Manager; Due: 7 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and click Add Step",
+            "expected": "Step type list is displayed"
+          },
+          {
+            "action": "Select Knowledge, configure its mandatory fields and assignee, then save",
+            "expected": "Step is added in sequence order and shown in the steps list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154931": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:59.463Z",
+      "contentHash": "40fbaae02192ec231c9cdeffc8a334cdfc4b23bcca0a1ff4ab59322a501999a2",
+      "title": "Verify General Task step can be added to a workflow with required configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify General Task step can be added to a workflow with required configuration",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Step type: General Task; Assignee: Location Manager; Due: 7 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and click Add Step",
+            "expected": "Step type list is displayed"
+          },
+          {
+            "action": "Select General Task, configure its mandatory fields and assignee, then save",
+            "expected": "Step is added in sequence order and shown in the steps list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154932": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:59.883Z",
+      "contentHash": "f59c4d4493ae83b47e47c5175aec21dfe6efb5119a43bdb2b4e90129bf3d086a",
+      "title": "Verify Corrective Action step can be added to a workflow with required configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Corrective Action step can be added to a workflow with required configuration",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Step type: Corrective Action; Assignee: Location Manager; Due: 7 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and click Add Step",
+            "expected": "Step type list is displayed"
+          },
+          {
+            "action": "Select Corrective Action, configure its mandatory fields and assignee, then save",
+            "expected": "Step is added in sequence order and shown in the steps list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154933": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:00.617Z",
+      "contentHash": "978144bf6202a2ec70f059a81be88d725d9f5908fffee3cf8e8b336ebe6f2b68",
+      "title": "Verify Training step can be added to a workflow with required configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Training step can be added to a workflow with required configuration",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Step type: Training; Assignee: Location Manager; Due: 7 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and click Add Step",
+            "expected": "Step type list is displayed"
+          },
+          {
+            "action": "Select Training, configure its mandatory fields and assignee, then save",
+            "expected": "Step is added in sequence order and shown in the steps list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154934": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:00.943Z",
+      "contentHash": "13ab05dd5b719354f71ebe815686c55c170fe9a3ad32f743125e090fe711c7bb",
+      "title": "Verify Assessment step can be added to a workflow with required configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Assessment step can be added to a workflow with required configuration",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Step type: Assessment; Assignee: Location Manager; Due: 7 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Draft workflow and click Add Step",
+            "expected": "Step type list is displayed"
+          },
+          {
+            "action": "Select Assessment, configure its mandatory fields and assignee, then save",
+            "expected": "Step is added in sequence order and shown in the steps list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154935": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:01.71Z",
+      "contentHash": "efb45ed22e99b5163713d3c481b85086ea7763661cac2964667b42bd4e61bd0b",
+      "title": "Verify sequential steps can be configured and a non-sequential step is shown as parallel",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify sequential steps can be configured and a non-sequential step is shown as parallel",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Steps: General Task (Sequential), Corrective Action (Sequential), Training (Sequential)",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Mark three steps as Sequential and save",
+            "expected": "Steps show the Sequential tag in the configured order"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154936": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:02.063Z",
+      "contentHash": "273f5b5b56887e460813773448425736abcf03453e7d5541d14d8e08e3b6914e",
+      "title": "Verify step reorder, edit and delete in a Draft workflow",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify step reorder, edit and delete in a Draft workflow",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Move step 5 up; edit due days; delete step 11",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Reorder a step using the arrows",
+            "expected": "Step numbers update"
+          },
+          {
+            "action": "Edit a step due days and save",
+            "expected": "Change persists"
+          },
+          {
+            "action": "Delete a step and confirm",
+            "expected": "Step is removed and numbering is updated"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154937": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:02.54Z",
+      "contentHash": "f001ded624019de4cf452900a78df58d645bacd6d0075486ea53758b32d28c5e",
+      "title": "Verify publishing a workflow makes it Active and publishing an edit creates a new version",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify publishing a workflow makes it Active and publishing an edit creates a new version",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Workflow: v1 Published then edited",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Publish the Draft workflow",
+            "expected": "Status shows Published and Active, version v1"
+          },
+          {
+            "action": "Edit and publish again",
+            "expected": "Version increments to v2; new audits use v2"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154938": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:02.97Z",
+      "contentHash": "b2348d8c54ad634c77726f9d23bfbc7401bc07af7a9deabf06c1dcfd575c0ded",
+      "title": "Verify activate/deactivate toggle: inactive workflow does not generate work items",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify activate/deactivate toggle: inactive workflow does not generate work items",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Workflow set to Inactive; failing audit submitted",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Set the workflow status to Inactive",
+            "expected": "Status shows Inactive"
+          },
+          {
+            "action": "Submit a failing audit at AD-0001 Edison",
+            "expected": "No work item is created"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154939": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:03.4Z",
+      "contentHash": "00c89d49eec20ff8f6753432a3d85b4e4d94068ead5a800f7422de7f146e4219",
+      "title": "Verify workflow list columns, filters and search",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify workflow list columns, filters and search",
+        "priority": "3",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Filters: module, status, closed loop",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Review columns (Name, Version, Rules, Steps, Closed Loop, Work Items, Status)",
+            "expected": "All columns are displayed with correct values"
+          },
+          {
+            "action": "Apply status and closed-loop filters and search by name",
+            "expected": "List is filtered accordingly"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154940": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:03.82Z",
+      "contentHash": "709b406c3e61386f848bcab2096ba4384998b4431a7d643946e47f44ba67119b",
+      "title": "Verify closed-loop option can be enabled on a workflow",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify closed-loop option can be enabled on a workflow",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Closed Loop: On",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Enable Closed Loop and save",
+            "expected": "Closed Loop column shows enabled for the workflow"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154941": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:04.173Z",
+      "contentHash": "70e3188ce2a9c3222b4e47622a4ab87c2caadeb180739c011d3dbf408600ad33",
+      "title": "Verify unauthorized user cannot access workflow configuration",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify unauthorized user cannot access workflow configuration",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "User without Unified Plan configuration permission",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Unified Plan configuration URL",
+            "expected": "Access is denied or the Configuration menu is not displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154942": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:04.537Z",
+      "contentHash": "be1ca3a11635f8456e65b93d7ae5f154216c2f0dede2992fe7aa6266cc38fcdd",
+      "title": "Verify failing audit submission on web creates a work item with all configured steps",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify failing audit submission on web creates a work item with all configured steps",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Location: AD-0001 Edison; answers: No with issue checkbox selected",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Start the audit at AD-0001 Edison and answer questions with No selecting issue options",
+            "expected": "Issue notes are required and filled"
+          },
+          {
+            "action": "Submit the audit",
+            "expected": "Results screen shows rule(s) fired and a work item (e.g. WI-n) is created"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items",
+            "expected": "New work item is listed with status Pending Approval, owner, priority and steps count equal to the workflow steps"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154943": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:04.94Z",
+      "contentHash": "36939a80ab7a2fda8355b4a4634478b467a208f83014c834891c221747a999c6",
+      "title": "Verify passing audit (all Yes, score 100%) does not create a work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify passing audit (all Yes, score 100%) does not create a work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "All answers Yes",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Answer all questions Yes and submit",
+            "expected": "Results screen shows \"No action needed. Nothing in this audit needs a work item\" with rules checked 2 of 2"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items",
+            "expected": "No new work item is present"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154944": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:05.283Z",
+      "contentHash": "d47e12c79e5b620ac5df2f02cd639a9d0e8d2c9f38f22231269a2cb1446d6f53",
+      "title": "Verify Score % rule fires at boundary score 80 and does not fire at 81",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Score % rule fires at boundary score 80 and does not fire at 81",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Audit scores: 79, 80, 81",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit audits scoring 80 or below",
+            "expected": "Score rule fires and work item is created"
+          },
+          {
+            "action": "Submit an audit scoring 81",
+            "expected": "Score rule shows No action needed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154945": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:05.623Z",
+      "contentHash": "4e4668b735f2b8d924f75b51199d4810eb7ed246de643573f20558cb0658ba23",
+      "title": "Verify AI Submission Review fires only when severity >= 50",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify AI Submission Review fires only when severity >= 50",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Severity 49 vs 50",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit an audit producing severity below 50",
+            "expected": "AI rule shows No action needed"
+          },
+          {
+            "action": "Submit an audit producing severity 50 or above",
+            "expected": "AI rule fires and work item is created"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154946": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:05.967Z",
+      "contentHash": "7c4a6f60280e3ab231a8ce4d3cc59be62376296513d281d129d7832d121d37ab",
+      "title": "Verify results screen displays Rules checked with severity, reason and timestamp",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify results screen displays Rules checked with severity, reason and timestamp",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Failing audit",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit a failing audit",
+            "expected": "Results screen lists each rule with status, severity/score, AI reasoning and time"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154947": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:06.317Z",
+      "contentHash": "1f2352ee82f21a1b208583d15ee9030307e53277df3be409e74bfeb11fd4ac47",
+      "title": "Verify work item header details (title, rule, location, owner, priority, SLA, due, age)",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify work item header details (title, rule, location, owner, priority, SLA, due, age)",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "WI created from failing audit",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items",
+            "expected": "Work item list opens"
+          },
+          {
+            "action": "Open the new work item",
+            "expected": "Header shows title, rule badge, form, location Edison, owner, priority, steps 0/N, due, SLA and age"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154948": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:06.66Z",
+      "contentHash": "f17bc8f740735087570f4cf36deb6bea070f1b38705d7311f8aa8ec830eca966",
+      "title": "Verify work item Activity Trail records the firing rule and location",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify work item Activity Trail records the firing rule and location",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "WI created from failing audit",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items",
+            "expected": "Work item list opens"
+          },
+          {
+            "action": "Open the work item and view Activity Trail",
+            "expected": "Entry \"Fired by <rule> for <location> - <form>\" with date/time and System as actor is displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154949": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:07.033Z",
+      "contentHash": "34a74cebc18d8d1ba75121fd78e60b4e3486e3dcd410cf0d02b9054793863954",
+      "title": "Verify repeat failing audit at same location and form joins existing open work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify repeat failing audit at same location and form joins existing open work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Two failing audits at AD-0001 Edison",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit a second failing audit at the same location while a work item is open",
+            "expected": "Audit joins the existing work item; activity trail shows \"joined this work item\""
+          },
+          {
+            "action": "Open the work item",
+            "expected": "Completed steps are copied as new steps; open steps are only flagged"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154950": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:07.377Z",
+      "contentHash": "d445034a777445e22731957fd33388a63135c2c8ecc5d12af16aad94ec25530b",
+      "title": "Verify failing audit at a different location creates a separate work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify failing audit at a different location creates a separate work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Locations: AD-0001 Edison and another registered location",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit failing audit at a second location",
+            "expected": "A separate work item is created for that location"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154951": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:07.703Z",
+      "contentHash": "7be804b9666f91e60068c3e9129abcece9fdfdf897ba0ba7764204a4d63e3672",
+      "title": "Verify 180-day look-back history is applied by the AI Submission Review rule",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify 180-day look-back history is applied by the AI Submission Review rule",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "History within and outside 180 days",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit audits for a location with failing history inside 180 days",
+            "expected": "History is considered in severity reasoning"
+          },
+          {
+            "action": "Compare with a location whose history is older than 180 days",
+            "expected": "Older history is not considered"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154952": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:08.073Z",
+      "contentHash": "5f38b65bd54644b16f35ec623eef9f2caa2564e73d3fb5c9a96b714da62bd40e",
+      "title": "Verify work item is not created when audit is saved as draft/in progress",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify work item is not created when audit is saved as draft/in progress",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Audit not submitted",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Start audit, fill answers but do not submit",
+            "expected": "Audit stays In Progress and no work item is created"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154953": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:08.507Z",
+      "contentHash": "91821536c2b2cb4ec4167d64d1682b07866b258833604a36b05e6a20821e153c",
+      "title": "Verify required validation prevents submitting an incomplete audit and no work item is created",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify required validation prevents submitting an incomplete audit and no work item is created",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Unanswered mandatory questions",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Click Submit with mandatory questions unanswered",
+            "expected": "Validation jumps to the first incomplete category and nothing is submitted"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154954": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:08.887Z",
+      "contentHash": "6e0955b8aef7118f0d2709c159f934116574f246f99b008307cc86eb52dfcd9a",
+      "title": "Verify Approve, Reject and Flag actions on a Pending Approval work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Approve, Reject and Flag actions on a Pending Approval work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "WI in Pending Approval",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items",
+            "expected": "Work item list opens"
+          },
+          {
+            "action": "Open the work item and click Approve",
+            "expected": "Status changes to Approved/In Progress and steps are assigned"
+          },
+          {
+            "action": "On another work item click Reject and Flag",
+            "expected": "Status/flag are updated and recorded in the activity trail"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154955": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:09.253Z",
+      "contentHash": "41cdd5bf9abe9f63cb5c65ab67300e783a3664d628e5be43c6af6465d08e3582",
+      "title": "Verify steps are assigned to the configured assignee (Location Manager) after approval",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify steps are assigned to the configured assignee (Location Manager) after approval",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Assignee: Location Manager of Edison",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items",
+            "expected": "Work item list opens"
+          },
+          {
+            "action": "Approve the work item and view steps",
+            "expected": "Each step shows Assigned to the Location Manager (sequential steps only active in order)"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154956": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:09.593Z",
+      "contentHash": "d7ed75a5766e5fd56d2a880b775f5b849e1b1ec1b1297449bbd528c7465e3803",
+      "title": "Verify Ticket step: create/open ticket and close it to complete the step",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Ticket step: create/open ticket and close it to complete the step",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Ticket status: Closed",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Ticket step and click View ticket",
+            "expected": "Desk ticket opens"
+          },
+          {
+            "action": "Change status to Closed with a note",
+            "expected": "Ticket closes"
+          },
+          {
+            "action": "Return to the work item",
+            "expected": "Ticket step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154957": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:09.97Z",
+      "contentHash": "b7f3e472963c571f5a9298b705cd3e5bfc685e8f9492a3235fa33cd20020ada8",
+      "title": "Verify Audit step: start and submit the linked audit completes the step",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Audit step: start and submit the linked audit completes the step",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Audit answers valid",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Audit step, click Start audit, fill and submit the audit",
+            "expected": "Audit is submitted"
+          },
+          {
+            "action": "Return to the work item",
+            "expected": "Audit step shows Done automatically"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154958": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:10.303Z",
+      "contentHash": "e584e0ccd40b7be10f18f17fa6f80c54abb19afccbe75f90f1bd2edc2d97a51a",
+      "title": "Verify Quiz step completes after submitting the quiz regardless of passing score as configured",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Quiz step completes after submitting the quiz regardless of passing score as configured",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Quiz: All Type Quiz; score below pass mark",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Quiz step and answer True/False, Single, Multiple, Ranking, Date and Date Time questions",
+            "expected": "All question types are answerable"
+          },
+          {
+            "action": "Submit the quiz",
+            "expected": "Score is displayed and step status updates as per configuration"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154959": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:10.77Z",
+      "contentHash": "d02618e3e05ff0a23a66839fe788214e0f84e6ba651560a4f9b33a077c7492a6",
+      "title": "Verify Quiz question types validation (unanswered, invalid ranking, invalid date)",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Quiz question types validation (unanswered, invalid ranking, invalid date)",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Unanswered; duplicate rank; future/invalid date",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit quiz with unanswered mandatory questions",
+            "expected": "Validation prevents submission"
+          },
+          {
+            "action": "Enter duplicate ranking and invalid date",
+            "expected": "Validation messages are displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154960": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:11.127Z",
+      "contentHash": "366c43e584f4d84c289bc1be423a13a8f237f9a84c9ff5ec49d23b895fb34dcf",
+      "title": "Verify Knowledge step completes only after the article is opened and read",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Knowledge step completes only after the article is opened and read",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Article: assigned Knowledge article",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Knowledge step and open the article",
+            "expected": "Article content loads"
+          },
+          {
+            "action": "Close the article and return",
+            "expected": "Step shows Done after article viewed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154961": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:11.463Z",
+      "contentHash": "e5d7d0668d95e828eb80e84e65421acbab976c812eddc9b815b44c2e6f13ac2b",
+      "title": "Verify General Task step requires root cause and Mark Complete",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify General Task step requires root cause and Mark Complete",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Root cause: QA test",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open General Task step and click Mark Complete without root cause",
+            "expected": "Validation requires root cause"
+          },
+          {
+            "action": "Enter root cause and Mark Complete",
+            "expected": "Step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154962": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:11.83Z",
+      "contentHash": "4b7158f19a80c1e3280678c5c4cca9418669b12d839552fe933674241e28390f",
+      "title": "Verify Corrective Action step completes after answering the items",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Corrective Action step completes after answering the items",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Answer: Yes",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open Corrective Action and click Answer items",
+            "expected": "Answer dialog opens"
+          },
+          {
+            "action": "Answer Yes and Submit",
+            "expected": "Step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154963": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:12.17Z",
+      "contentHash": "8f4a25b94df66cc1590f32faacfe62db4f43dae2c566e0a125a4d9eea01abf6a",
+      "title": "Verify Training step completes after required viewing time and Complete action",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Training step completes after required viewing time and Complete action",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Training item timer: 120 seconds",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open Training and try Complete before timer ends",
+            "expected": "Complete is disabled"
+          },
+          {
+            "action": "Wait for the timer then click Complete",
+            "expected": "Step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154964": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:12.513Z",
+      "contentHash": "c4bc57c57d1323c61f44f4b7d36b019bbecdc9df7ebd1334d67cc1febe7d90bd",
+      "title": "Verify Assessment step flow: evaluator stages and employee sign-off",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Assessment step flow: evaluator stages and employee sign-off",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Evaluator: Dev Nagar; employee: Nitisha",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Evaluator completes Manager Evaluation and Manager Signoff with comment and signature",
+            "expected": "Assessment moves to Ready for Employee Signoff"
+          },
+          {
+            "action": "Employee completes sign-off",
+            "expected": "Step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154965": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:12.853Z",
+      "contentHash": "d1f9fc0c33cf6ac754c4e3818d689bbcf6072153ae2b5345e7f359e679bb7ade",
+      "title": "Verify sequential step cannot be started before the previous sequential step is done",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify sequential step cannot be started before the previous sequential step is done",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Sequential steps 9,10,11",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Try to open step 10 while step 9 is pending",
+            "expected": "Step 10 is locked/disabled"
+          },
+          {
+            "action": "Complete step 9",
+            "expected": "Step 10 becomes available"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154966": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:13.19Z",
+      "contentHash": "097123a983efea339e5232f7a8155a3e9b656b109e280e1eab7c3ed07e5cf668",
+      "title": "Verify work item progress counter, status and Closed state after all steps are complete",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify work item progress counter, status and Closed state after all steps are complete",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "All steps done",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Complete all steps",
+            "expected": "Steps counter shows N/N"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "Status moves to Completed/Closed as per closed-loop setting"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154967": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:13.567Z",
+      "contentHash": "5b2fbc84e5074f31b192f1fcbb294e3afa778a541398b4a4f260f49dbe50f2d7",
+      "title": "Verify Add Step, reorder and delete step in a work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Add Step, reorder and delete step in a work item",
+        "priority": "3",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Add a General Task",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Click Add Step and add a task",
+            "expected": "Step is added to the work item"
+          },
+          {
+            "action": "Delete the added step",
+            "expected": "Step is removed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154968": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:13.933Z",
+      "contentHash": "33664e757d5103cde138ceec35c9435e635f616f58afeb748646cd8bb3f81f7d",
+      "title": "Verify failing audit submitted from Android app creates a work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify failing audit submitted from Android app creates a work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Location: AD-0001 Edison; answers No",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit > New Audit > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Start the DD_Foodquality audit at Edison and answer No with issue options",
+            "expected": "Answers are saved"
+          },
+          {
+            "action": "Submit the audit",
+            "expected": "Results screen shows rules fired and work item created"
+          },
+          {
+            "action": "Open the work item on web",
+            "expected": "Work item exists with correct location and steps"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154969": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:14.263Z",
+      "contentHash": "dec59dc603897020a4519101089efbfeef10597b8d99b43d4c59c42113450a15",
+      "title": "Verify failing audit submitted from iOS app creates a work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify failing audit submitted from iOS app creates a work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Location: AD-0001 Edison; answers No",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit > New Audit > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Start the DD_Foodquality audit at Edison and answer No with issue options",
+            "expected": "Answers are saved"
+          },
+          {
+            "action": "Submit the audit",
+            "expected": "Results screen shows rules fired and work item created"
+          },
+          {
+            "action": "Open the work item on web",
+            "expected": "Work item exists with correct location and steps"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154970": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:14.61Z",
+      "contentHash": "9997b9be864b370166ab1589a6440e696a43e224b285effd8bae52dee22ccbaa",
+      "title": "Verify passing audit submitted from Android app does not create a work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify passing audit submitted from Android app does not create a work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "All answers Yes",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit > New Audit > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Answer all questions Yes and submit",
+            "expected": "Results screen shows No action needed"
+          },
+          {
+            "action": "Check work items on web",
+            "expected": "No new work item exists"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154971": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:14.943Z",
+      "contentHash": "814d4029a3dc4832f079a8fbabc3366fc66c2ed9543ebce70367cd12cad939b2",
+      "title": "Verify passing audit submitted from iOS app does not create a work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify passing audit submitted from iOS app does not create a work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "All answers Yes",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit > New Audit > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Answer all questions Yes and submit",
+            "expected": "Results screen shows No action needed"
+          },
+          {
+            "action": "Check work items on web",
+            "expected": "No new work item exists"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154972": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:15.31Z",
+      "contentHash": "3ba4500a966118ce8edab28ddbd5207a46d8ff8f8758fb6fb52071fc09d54d45",
+      "title": "Verify work item list and details UI on Android Audit app",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify work item list and details UI on Android Audit app",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "WI with 11 steps",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Work Items screen",
+            "expected": "List shows work items with status, priority, due and steps count"
+          },
+          {
+            "action": "Open a work item",
+            "expected": "Header, steps and activity trail are displayed without truncation; scroll works"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154973": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:15.67Z",
+      "contentHash": "303ec1d626848ffc8ad4c81d2f350c25b19ffbdfb4ef9e4e8c3fb86c2e148352",
+      "title": "Verify work item list and details UI on iOS Audit app",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify work item list and details UI on iOS Audit app",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "WI with 11 steps",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Work Items screen",
+            "expected": "List shows work items with status, priority, due and steps count"
+          },
+          {
+            "action": "Open a work item",
+            "expected": "Header, steps and activity trail are displayed without truncation; scroll works"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154974": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:16Z",
+      "contentHash": "ddab342668edfc22e9446a317e3157a5c45ef3e3bf6b4a4be844bd4bbb31f581",
+      "title": "Verify Quiz step submission from Quiz app on Android",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Quiz step submission from Quiz app on Android",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Quiz step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Quiz app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Quiz app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the work item Quiz step",
+            "expected": "Quiz app opens the assigned quiz"
+          },
+          {
+            "action": "Answer all question types and submit",
+            "expected": "Quiz is submitted and step shows Done in the work item"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154975": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:16.34Z",
+      "contentHash": "f324cfe7b9ec8438a1c0856ee48882a581b2e385b732b5ce8052fd5ce6fda554",
+      "title": "Verify Quiz step submission from Quiz app on iOS",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Quiz step submission from Quiz app on iOS",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Quiz step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Quiz app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Quiz app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the work item Quiz step",
+            "expected": "Quiz app opens the assigned quiz"
+          },
+          {
+            "action": "Answer all question types and submit",
+            "expected": "Quiz is submitted and step shows Done in the work item"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154976": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:16.663Z",
+      "contentHash": "7ef03978b50f1e7600c7723e631136930cd3b05f773431a943b1bcae6f4d7bc6",
+      "title": "Verify Assessment step submission from People app on Android",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Assessment step submission from People app on Android",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Assessment step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse People app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open People app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Assessment step from work item",
+            "expected": "People app opens the assessment"
+          },
+          {
+            "action": "Complete the stage allotted to the user and submit",
+            "expected": "Stage is submitted and the work item step status updates"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154977": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:17.037Z",
+      "contentHash": "c8b4ad4c4df398c6b7e0a3bdac79d48b1b7d7b94ac8f197af8176ee03c38a729",
+      "title": "Verify Assessment step submission from People app on iOS",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Assessment step submission from People app on iOS",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Assessment step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse People app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open People app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Assessment step from work item",
+            "expected": "People app opens the assessment"
+          },
+          {
+            "action": "Complete the stage allotted to the user and submit",
+            "expected": "Stage is submitted and the work item step status updates"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154978": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:17.39Z",
+      "contentHash": "fd8369018495dc8d382643e1a36570f65b9d34c7f333e41db7dd14cf83c72d39",
+      "title": "Verify Training step submission from People app on Android",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Training step submission from People app on Android",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Training step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse People app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open People app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Training step",
+            "expected": "Training item opens"
+          },
+          {
+            "action": "Finish the required viewing and complete",
+            "expected": "Step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154979": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:17.727Z",
+      "contentHash": "bf4275e8ca2b541787aa34fe24169741916b8ffdd1efd7aeaf7f14b87ba0e167",
+      "title": "Verify Training step submission from People app on iOS",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Training step submission from People app on iOS",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Training step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse People app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open People app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Training step",
+            "expected": "Training item opens"
+          },
+          {
+            "action": "Finish the required viewing and complete",
+            "expected": "Step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154980": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:18.067Z",
+      "contentHash": "8fc7a954973a02ad5770f881212639090134c2863d74d74371f6a96a38d7239b",
+      "title": "Verify Audit step submission from Audit app on Android",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Audit step submission from Audit app on Android",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Audit step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Audit step",
+            "expected": "Audit app opens the linked audit"
+          },
+          {
+            "action": "Fill and submit",
+            "expected": "Step shows Done automatically"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154981": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:18.393Z",
+      "contentHash": "612d3548af41612f540a419c33afa3f704143212ef5c19842ccd8022f29aa490",
+      "title": "Verify Audit step submission from Audit app on iOS",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Audit step submission from Audit app on iOS",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Audit step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Audit step",
+            "expected": "Audit app opens the linked audit"
+          },
+          {
+            "action": "Fill and submit",
+            "expected": "Step shows Done automatically"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154982": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:18.773Z",
+      "contentHash": "373b9c1b5cf3ada7c0786da08375d4708b7d3348c26663fa9414bda2668dbe29",
+      "title": "Verify Ticket step submission from Desk app on Android",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Ticket step submission from Desk app on Android",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Ticket step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Desk app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Desk app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Ticket step",
+            "expected": "Desk app opens the ticket"
+          },
+          {
+            "action": "Change status to Closed with note",
+            "expected": "Ticket closes and step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154983": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:19.113Z",
+      "contentHash": "057f23b4d5a73d00cf3dd6c336b26d2c28f0d0becf7bb0a28e517f29ff5bc5ec",
+      "title": "Verify Ticket step submission from Desk app on iOS",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Ticket step submission from Desk app on iOS",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Ticket step assigned",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Desk app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Desk app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Ticket step",
+            "expected": "Desk app opens the ticket"
+          },
+          {
+            "action": "Change status to Closed with note",
+            "expected": "Ticket closes and step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154984": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:19.44Z",
+      "contentHash": "85f86bcc5451001850dc061fd468980b4e4cb83d6d374a0770a4ec670d60d3da",
+      "title": "Verify Knowledge step opens and completes from every app on Android",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Knowledge step opens and completes from every app on Android",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Apps: Quiz, People, Audit, Desk",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open the Work Items screen in each app",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Knowledge step from each of the Quiz, People, Audit and Desk apps",
+            "expected": "Article opens in each app"
+          },
+          {
+            "action": "Close the article",
+            "expected": "Step shows Done in each case"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154985": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:19.813Z",
+      "contentHash": "9773cda8eeaee2e507c610f8c3d2f17b3b8c3bf0b005f51ad2f27ed6fe79583c",
+      "title": "Verify Knowledge step opens and completes from every app on iOS",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Knowledge step opens and completes from every app on iOS",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Apps: Quiz, People, Audit, Desk",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open the Work Items screen in each app",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open a Knowledge step from each of the Quiz, People, Audit and Desk apps",
+            "expected": "Article opens in each app"
+          },
+          {
+            "action": "Close the article",
+            "expected": "Step shows Done in each case"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154986": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:20.163Z",
+      "contentHash": "54d40391f0b4fbb6cbed2c28660a8c1893309dd10c6b631503398ac0b311bcaa",
+      "title": "Verify General Task and Corrective Action steps on Android",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify General Task and Corrective Action steps on Android",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Root cause: QA test; Answer: Yes",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Complete General Task with root cause",
+            "expected": "Step shows Done"
+          },
+          {
+            "action": "Complete Corrective Action by answering items",
+            "expected": "Step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154987": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:20.497Z",
+      "contentHash": "d9b7ca0189ff1234996b3e099d8435261cd78c465a0604f5356c15ba9d86428b",
+      "title": "Verify General Task and Corrective Action steps on iOS",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify General Task and Corrective Action steps on iOS",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Root cause: QA test; Answer: Yes",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Complete General Task with root cause",
+            "expected": "Step shows Done"
+          },
+          {
+            "action": "Complete Corrective Action by answering items",
+            "expected": "Step shows Done"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154988": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:20.823Z",
+      "contentHash": "9c77fdfda4e968c5caaf94f6403a5afc90e7e968abeef9decbe3769414d61eb1",
+      "title": "Verify web notification is received when a work item/step is assigned",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify web notification is received when a work item/step is assigned",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Assignee: Nitisha",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open the notification center",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Approve a work item with a step assigned to the user",
+            "expected": "Bell icon count increases and a notification appears in the center"
+          },
+          {
+            "action": "Click the notification",
+            "expected": "The relevant work item opens (deeplink)"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154989": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:21.16Z",
+      "contentHash": "f3230e52812703669a62904688bbbc207eab1098cbfa76d2e80e26fe772a6e20",
+      "title": "Verify web notification deeplink for a logged-out user redirects after login",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify web notification deeplink for a logged-out user redirects after login",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Notification link",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open the notification center",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the notification link while logged out and login",
+            "expected": "User lands on the target work item after login"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154990": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:21.54Z",
+      "contentHash": "94d19940ab660556cf765878981fed754f356e3b57286e8775e46af1ce1b1c0a",
+      "title": "Verify push notification on Android when a work item step is assigned",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify push notification on Android when a work item step is assigned",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Assignee: Nitisha",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Keep the app in background",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Approve the work item on web assigning a step to the user",
+            "expected": "Push notification is received on the device with title and body"
+          },
+          {
+            "action": "Tap the notification",
+            "expected": "App opens directly on the work item/step (deeplink)"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154991": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:21.89Z",
+      "contentHash": "0f25b31bd49c2c9e7b1aa0503bd7418813d2c85d84340a654f652928a81d77db",
+      "title": "Verify Android notification deeplink when the app is killed",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Android notification deeplink when the app is killed",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "App closed",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Kill the app",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Kill the app and trigger a notification",
+            "expected": "Notification is received"
+          },
+          {
+            "action": "Tap it",
+            "expected": "App launches and navigates to the target work item"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154992": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:22.27Z",
+      "contentHash": "2fb48455988d11c93824cf3939f753062902da0a6399746e5bcb8b05811517da",
+      "title": "Verify Android notification deeplink when user is logged out or is a different user",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Android notification deeplink when user is logged out or is a different user",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Different user logged in",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open notification",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Tap notification intended for another user",
+            "expected": "Access is denied or login is required; data of other user is not displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154993": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:22.6Z",
+      "contentHash": "092ecb357fe9009f408d0347c798e35a20dddec0993a511f0b7bce11998d7560",
+      "title": "Verify Android in-app notification list opens the correct step and marks it read",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify Android in-app notification list opens the correct step and marks it read",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Unread notifications",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open notification list",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open in-app notification list and tap an item",
+            "expected": "Correct step opens and notification is marked read"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154994": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:22.93Z",
+      "contentHash": "299c55b0ef75155360c630a009351b622fe1bb122599a516fe625e469ad40df1",
+      "title": "Verify push notification on iOS when a work item step is assigned",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify push notification on iOS when a work item step is assigned",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Assignee: Nitisha",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Keep the app in background",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Approve the work item on web assigning a step to the user",
+            "expected": "Push notification is received on the device with title and body"
+          },
+          {
+            "action": "Tap the notification",
+            "expected": "App opens directly on the work item/step (deeplink)"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154995": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:23.66Z",
+      "contentHash": "2d2235621b6380f5bf693c2b83feb70b151f492391ebbe5e0840789f474a35d8",
+      "title": "Verify iOS notification deeplink when the app is killed",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify iOS notification deeplink when the app is killed",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "App closed",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Kill the app",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Kill the app and trigger a notification",
+            "expected": "Notification is received"
+          },
+          {
+            "action": "Tap it",
+            "expected": "App launches and navigates to the target work item"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154996": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:24.05Z",
+      "contentHash": "efa7d48865e60e161d1f45015d904adfa2a02c19efcae6c7ffe96300cbf66e74",
+      "title": "Verify iOS notification deeplink when user is logged out or is a different user",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify iOS notification deeplink when user is logged out or is a different user",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Different user logged in",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open notification",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Tap notification intended for another user",
+            "expected": "Access is denied or login is required; data of other user is not displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154997": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:24.4Z",
+      "contentHash": "5edaf347802fff11f45b981a335b4efcf13b8d16bff34328636eaaeb98845cf0",
+      "title": "Verify iOS in-app notification list opens the correct step and marks it read",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify iOS in-app notification list opens the correct step and marks it read",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Unread notifications",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open notification list",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open in-app notification list and tap an item",
+            "expected": "Correct step opens and notification is marked read"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154999": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:25.08Z",
+      "contentHash": "8b1f84e6d3c04828f8244b2fba46b73e3a5ab784f29bd7deb94386caa878baaa",
+      "title": "Verify MDR on Android shows work items only for the registered locations",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify MDR on Android shows work items only for the registered locations",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "MDR user registered to AD-0001 Edison only",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse MDR app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open MDR > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Work Items list in MDR",
+            "expected": "Only work items of the registered location are displayed"
+          },
+          {
+            "action": "Search for a work item of an unregistered location",
+            "expected": "Work item is not displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155000": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:25.427Z",
+      "contentHash": "4eb6188bd3c655e02a264a92cb0f3e6b54c7cbebc87e3fe1990603e70a011d91",
+      "title": "Verify MDR on iOS shows work items only for the registered locations",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify MDR on iOS shows work items only for the registered locations",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "MDR user registered to AD-0001 Edison only",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse MDR app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open MDR > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the Work Items list in MDR",
+            "expected": "Only work items of the registered location are displayed"
+          },
+          {
+            "action": "Search for a work item of an unregistered location",
+            "expected": "Work item is not displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155003": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:26.497Z",
+      "contentHash": "db9303b7a8bd9e881571b52f39426f5e38e8975ee48574965430c0760a9c8994",
+      "title": "Verify registering an additional location in MDR makes its work items visible",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify registering an additional location in MDR makes its work items visible",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "Add location",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open MDR > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Register the second location for the user",
+            "expected": "Work items of the new location are displayed on refresh"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155006": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:27.56Z",
+      "contentHash": "ae306449a7c3590cfb9420adc69a01195183185aee6f35c7f3605ef969ff95bf",
+      "title": "Verify pin user sees only own pin-specific data on the Audit app work item screen (Android)",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify pin user sees only own pin-specific data on the Audit app work item screen (Android)",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Pin user: Disha; PIN: valid",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Login using the pin user PIN",
+            "expected": "Pin user session starts"
+          },
+          {
+            "action": "Open the work item screen in the Audit app",
+            "expected": "Only the data and steps for the pin user are displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155007": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:27.963Z",
+      "contentHash": "34867804eeed2d65ca3f041aa6eb738fde5cb40ee2851817222715ca92cb1ab4",
+      "title": "Verify pin user sees only own pin-specific data on the Audit app work item screen (iOS)",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify pin user sees only own pin-specific data on the Audit app work item screen (iOS)",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Pin user: Disha; PIN: valid",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Login using the pin user PIN",
+            "expected": "Pin user session starts"
+          },
+          {
+            "action": "Open the work item screen in the Audit app",
+            "expected": "Only the data and steps for the pin user are displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155008": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:28.447Z",
+      "contentHash": "4d2d212243fe1139fb2b945e352431515679db88665ad78f7bb577026769c076",
+      "title": "Verify pin user with invalid or empty PIN cannot access the work item screen",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify pin user with invalid or empty PIN cannot access the work item screen",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "PIN: blank, wrong, special chars",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app pin login",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Enter blank, wrong and special-character PINs",
+            "expected": "Access is denied with an error message"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155009": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:28.79Z",
+      "contentHash": "8f7649b3eda6007b7968771da30ee11247e081dca38c9e9ca4f076e780786343",
+      "title": "Verify step assigned to a pin user is shown and can be completed from the Audit app",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify step assigned to a pin user is shown and can be completed from the Audit app",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Step assigned to pin user Disha",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Login as pin user and open the assigned step",
+            "expected": "Step is visible"
+          },
+          {
+            "action": "Complete the step",
+            "expected": "Step shows Done in the work item"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155010": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:29.14Z",
+      "contentHash": "d732194d2696086d2b9fd0ec8cab5d2d57ed77fa6cbbc1dd51ee449dd54a0c88",
+      "title": "Verify pin user cannot see steps assigned to other users",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify pin user cannot see steps assigned to other users",
+        "priority": "1",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Two users with steps",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Work Items",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Login as pin user and open the work item",
+            "expected": "Steps assigned to other users are not shown or are read only"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155011": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:29.483Z",
+      "contentHash": "f1047740c36baf97042adef62b984b5f7e23c2a20ba04fc16b97e719b61540fe",
+      "title": "Verify session timeout during work item step submission shows login and preserves nothing unsaved",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify session timeout during work item step submission shows login and preserves nothing unsaved",
+        "priority": "3",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Session expired",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Let the session expire and submit a step",
+            "expected": "Login prompt is shown and data is not corrupted"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155014": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:30.56Z",
+      "contentHash": "f5d45994c0e77fb2b4453da4f846a8454c21f9870949aee4fcb9ba4aaea8eb00",
+      "title": "Verify work item data persists after refresh and re-login",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify work item data persists after refresh and re-login",
+        "priority": "2",
+        "prerequisites": "An approved work item with all steps assigned to the logged-in user exists.",
+        "testData": "Open WI",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items and open the work item",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Refresh the page and re-login",
+            "expected": "Work item steps, status and notes remain unchanged"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155015": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:56:30.89Z",
+      "contentHash": "0f5e522822f278e2b4fc2b3de4b6b37c2a7d972186abfe8421734da4f6da14bd",
+      "title": "Verify updated workflow v2 applies only to new audits while existing work items keep v1",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify updated workflow v2 applies only to new audits while existing work items keep v1",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for form DD_Foodquality with AI Submission Review (severity >= 50, 180 days) and Score % rules. Location AD-0001 Edison is registered.",
+        "testData": "v1 WI existing; v2 published",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Publish v2 and submit a new failing audit",
+            "expected": "New work item uses v2 steps while older work item retains v1 steps"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155016": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:09:56.857Z",
+      "contentHash": "d775ef63b1c466ad40fa5e87e64ac5079de990b67e7482d7d15599723108fd12",
+      "title": "Verify resubmitting the same audit at the same location while the work item is open joins the existing work item and does not create a new work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify resubmitting the same audit at the same location while the work item is open joins the existing work item and does not create a new work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit.",
+        "testData": "Form: DD_Foodquality; Location: AD-0001 Edison; failing answers (No with issues)",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Start a new audit at AD-0001 Edison and answer with failing answers",
+            "expected": "Issue notes are required and filled"
+          },
+          {
+            "action": "Submit the audit",
+            "expected": "Results screen shows the rule fired and that the audit joined the existing work item"
+          },
+          {
+            "action": "Navigate to Unified Plan > Action Center > Work Items",
+            "expected": "Work items list opens"
+          },
+          {
+            "action": "Verify the number of work items for Edison",
+            "expected": "No additional work item is created; the existing work item is updated"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155017": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:09:57.253Z",
+      "contentHash": "4d1bc5788df926e435d8b9ace9fcfd61c713a6974669bee89251db15eabd4a73",
+      "title": "Verify no duplicate steps are generated for still-open steps when the same audit is resubmitted on the same location",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify no duplicate steps are generated for still-open steps when the same audit is resubmitted on the same location",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit. Steps 3 (Training) and 4 (Assessment) are still open.",
+        "testData": "Open steps: 3 Training, 4 Assessment",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit a failing audit at AD-0001 Edison again",
+            "expected": "Audit is submitted and joins the open work item"
+          },
+          {
+            "action": "Open the work item and review steps 3 and 4",
+            "expected": "Open steps are not duplicated; each is flagged \"Audit #N needs step ... again - it is still open here\""
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155018": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:09:57.667Z",
+      "contentHash": "6c4c9257f842cb6e74570803d402b09edbb6a5052bddb1253d201ba15807c594",
+      "title": "Verify new copies are generated only for completed steps when the same audit is resubmitted while the work item is open",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify new copies are generated only for completed steps when the same audit is resubmitted while the work item is open",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit. Some steps are completed and some are open.",
+        "testData": "Completed steps: e.g. 1, 2, 5, 7; open steps: 3, 4",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit a failing audit at AD-0001 Edison again",
+            "expected": "Audit joins the open work item"
+          },
+          {
+            "action": "Open the work item and compare steps before and after",
+            "expected": "One new copy is added for each completed step; completed steps remain unchanged and Done; open steps are not copied"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155019": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:09:58.233Z",
+      "contentHash": "43aa42d6a35fef4b902425bdec06c3fdb55e643764027e46932837f61d1446a4",
+      "title": "Verify the activity trail shows the joined audit number and counts of steps added and still open",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify the activity trail shows the joined audit number and counts of steps added and still open",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit.",
+        "testData": "Audit number of the resubmitted audit",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit a failing audit at the same location",
+            "expected": "Audit joins the work item"
+          },
+          {
+            "action": "Open the work item Activity Trail",
+            "expected": "Entry reads \"Audit #N of the same store and form joined this work item (X step(s) added, Y still open)\" with date/time and System as actor"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155020": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:09:58.71Z",
+      "contentHash": "cd15e2f88a791d09bf117b8bbadf1fc8aab5fe381f4562e21239838cb0c6b811",
+      "title": "Verify repeated resubmissions (three times) do not multiply open steps or duplicate previously added copies",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify repeated resubmissions (three times) do not multiply open steps or duplicate previously added copies",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit.",
+        "testData": "3 consecutive failing audits",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit three failing audits one after another at the same location",
+            "expected": "Each audit joins the open work item"
+          },
+          {
+            "action": "Open the work item and count steps",
+            "expected": "Open steps stay single; copies are added only for steps that were completed before each resubmission; no identical duplicate rows exist for the same pending step"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155021": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:09:59.103Z",
+      "contentHash": "367387a010a534050268ea91f003460938b0ae5885a022d5d16f3b78dc7be7a4",
+      "title": "Verify passing resubmission (all Yes) at the same location while the work item is open adds no steps",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify passing resubmission (all Yes) at the same location while the work item is open adds no steps",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit.",
+        "testData": "All answers Yes; score 100%",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit an audit with all Yes answers at AD-0001 Edison",
+            "expected": "Results screen shows No action needed for all rules"
+          },
+          {
+            "action": "Open the existing work item",
+            "expected": "No new steps are added and the existing steps are unchanged"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155022": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:09:59.483Z",
+      "contentHash": "0d010e6becf7e5592aa4579c4e177d9a1c33b761faf62634cf4ee8ac052cbc92",
+      "title": "Verify resubmission for a different form or a different location does not join the open work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify resubmission for a different form or a different location does not join the open work item",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit. A second registered location exists.",
+        "testData": "Different location; different audit form",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Submit a failing audit for the same form at a different location",
+            "expected": "A separate work item is created for that location"
+          },
+          {
+            "action": "Open the original work item",
+            "expected": "No step is added to it"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155023": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:09:59.89Z",
+      "contentHash": "470dee5177b7440f6230272263b8b41b12f032f2d31fdc7af748007f7535b591",
+      "title": "Verify copied steps keep the configured assignee, step type and sequential order",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify copied steps keep the configured assignee, step type and sequential order",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit. Completed sequential steps exist.",
+        "testData": "Steps 9 General Task, 10 Corrective Action, 11 Training (Sequential)",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Audit > Ad-hoc > DD_Foodquality",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Resubmit a failing audit while the work item is open",
+            "expected": "Audit joins the work item"
+          },
+          {
+            "action": "Review the copied steps",
+            "expected": "Copies keep the same step type, assignee (Location Manager) and Sequential tag, and appear in the correct order"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155024": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:10:00.293Z",
+      "contentHash": "083673991b0a2f60e74d9782ba3950d301511ea55121c629c1da637f5879aade",
+      "title": "Verify editing a submitted audit from the Summary report on Android and resubmitting with failing answers joins the open work item without duplicate steps",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify editing a submitted audit from the Summary report on Android and resubmitting with failing answers joins the open work item without duplicate steps",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit. A submitted audit for AD-0001 Edison is available in the Summary report.",
+        "testData": "Edit answers to No with issue options; same location and form",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Reports > Summary report",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the submitted audit from the summary report and tap Edit",
+            "expected": "Audit opens in edit mode with previous answers, same location and form"
+          },
+          {
+            "action": "Change answers to failing values and submit",
+            "expected": "Audit resubmitted; results show it joined the existing work item"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "No duplicate open steps; copies exist only for completed steps"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155025": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:10:00.677Z",
+      "contentHash": "795bdddd01496a1222906f2c8a38781f9598968e68dfbd95e545b7467cdccd0d",
+      "title": "Verify editing an audit from the Summary report on Android and changing to passing answers does not add steps to the open work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify editing an audit from the Summary report on Android and changing to passing answers does not add steps to the open work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit.",
+        "testData": "Edit answers to all Yes",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Reports > Summary report",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the audit from the summary report, tap Edit and set all answers to Yes",
+            "expected": "Answers are updated"
+          },
+          {
+            "action": "Submit the audit",
+            "expected": "Results show No action needed"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "Existing steps are unchanged and no step is added"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155026": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:10:01.067Z",
+      "contentHash": "7a7f0d20095cdbc6a80ba10d50944c2c0c0d7f0c3c2afbd6abc74f2035a74d6d",
+      "title": "Verify editing an audit from the Summary report on Android copies only completed steps when the work item has completed and open steps",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify editing an audit from the Summary report on Android copies only completed steps when the work item has completed and open steps",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit. Some steps are completed and some are open.",
+        "testData": "Completed: 1, 2, 5, 7; Open: 3, 4",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Reports > Summary report",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Edit the audit with failing answers and submit",
+            "expected": "Audit joins the open work item"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "New copies are added for completed steps only; open steps are flagged and not duplicated"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155027": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:10:01.453Z",
+      "contentHash": "a202cb225ddded16ebc62eb756d008b6db87022b25151e87b6b461228166f87d",
+      "title": "Verify discarding or cancelling an audit edit from the Summary report on Android makes no change to the work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify discarding or cancelling an audit edit from the Summary report on Android makes no change to the work item",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit.",
+        "testData": "Edit then Cancel/Back without submit",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an Android device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Reports > Summary report",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the audit from the summary report, tap Edit, change answers and exit without submitting",
+            "expected": "Edit is cancelled or discarded as per confirmation prompt"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "No step is added and the work item is unchanged"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155028": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:10:01.833Z",
+      "contentHash": "464e0ae88886cb8229fbc69a8191cd4de1d4caade26bbb55f21cf20dc65b98e1",
+      "title": "Verify editing a submitted audit from the Summary report on iOS and resubmitting with failing answers joins the open work item without duplicate steps",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify editing a submitted audit from the Summary report on iOS and resubmitting with failing answers joins the open work item without duplicate steps",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit. A submitted audit for AD-0001 Edison is available in the Summary report.",
+        "testData": "Edit answers to No with issue options; same location and form",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Reports > Summary report",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the submitted audit from the summary report and tap Edit",
+            "expected": "Audit opens in edit mode with previous answers, same location and form"
+          },
+          {
+            "action": "Change answers to failing values and submit",
+            "expected": "Audit resubmitted; results show it joined the existing work item"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "No duplicate open steps; copies exist only for completed steps"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155029": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:10:02.213Z",
+      "contentHash": "c0e24637e3288706bdeeec39e2e07f8cacef468bbc6f9ef8fba24b9df2d31892",
+      "title": "Verify editing an audit from the Summary report on iOS and changing to passing answers does not add steps to the open work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify editing an audit from the Summary report on iOS and changing to passing answers does not add steps to the open work item",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit.",
+        "testData": "Edit answers to all Yes",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Reports > Summary report",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the audit from the summary report, tap Edit and set all answers to Yes",
+            "expected": "Answers are updated"
+          },
+          {
+            "action": "Submit the audit",
+            "expected": "Results show No action needed"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "Existing steps are unchanged and no step is added"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155030": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:10:02.597Z",
+      "contentHash": "204e7be26c4e40491bfc8138dabbfce7711b22d63712d48a325acd847c07322f",
+      "title": "Verify editing an audit from the Summary report on iOS copies only completed steps when the work item has completed and open steps",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify editing an audit from the Summary report on iOS copies only completed steps when the work item has completed and open steps",
+        "priority": "1",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit. Some steps are completed and some are open.",
+        "testData": "Completed: 1, 2, 5, 7; Open: 3, 4",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Reports > Summary report",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Edit the audit with failing answers and submit",
+            "expected": "Audit joins the open work item"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "New copies are added for completed steps only; open steps are flagged and not duplicated"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "155031": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T12:10:03.097Z",
+      "contentHash": "61bcb485b286c359d832c3690b8f2828824f385e1a0ca5aa82c34bd50d8d1a33",
+      "title": "Verify discarding or cancelling an audit edit from the Summary report on iOS makes no change to the work item",
+      "fetchedAt": "2026-12-15T09:56:24.496Z",
+      "content": {
+        "title": "Verify discarding or cancelling an audit edit from the Summary report on iOS makes no change to the work item",
+        "priority": "2",
+        "prerequisites": "A published Audit workflow exists for DD_Foodquality with AI Submission Review (severity >= 50) and Score % rules. An open work item (e.g. WI-1) already exists for AD-0001 Edison from a previous failing audit.",
+        "testData": "Edit then Cancel/Back without submit",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse Audit app on an iOS device with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Open Audit app > Reports > Summary report",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Open the audit from the summary report, tap Edit, change answers and exit without submitting",
+            "expected": "Edit is cancelled or discarded as per confirmation prompt"
+          },
+          {
+            "action": "Open the work item",
+            "expected": "No step is added and the work item is unchanged"
           }
         ]
       },
