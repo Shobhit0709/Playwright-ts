@@ -17,7 +17,7 @@ import { AzureDevOpsClient, AzureDevOpsError } from '../utils/azure';
 import { fetchSuiteCases, SelectionError, type TestCase } from '../utils/testcase';
 import { contentOf, hashContent } from '../utils/content-hash';
 import { renderSpec } from '../utils/spec-render';
-import { applyComparison, compare, readState, renderReport, writeState, type FetchedCase } from '../utils/sync';
+import { applyComparison, compare, planOutputs, readState, renderReport, writeState, type FetchedCase } from '../utils/sync';
 import { scanSourceLinks, testsByCase } from '../utils/source-links';
 
 const ROOT = path.resolve(__dirname, '..');
@@ -165,12 +165,14 @@ async function main() {
     fs.writeFileSync(path.join(outDir, `TC-${id}.md`), renderSpec(byId.get(id)!, { plan: args.plan, suite: args.suite, suiteName }), 'utf8');
   }
 
-  const stateChanged = cmp.added.length + cmp.changed.length + cmp.removed.length + cmp.metadataOnly.length > 0;
-  if (stateChanged || !state) writeState(stateFile, applyComparison(state, cmp, { plan: args.plan, suite: args.suite, now }));
+  const manifestPath = path.join(outDir, 'manifest.json');
+  const reportPath = path.join(outDir, 'sync-report.md');
+  // Nothing new, changed or removed: keep the previous state.json, manifest.json and sync-report.md untouched.
+  const plan = planOutputs(cmp, { state: !!state, manifest: fs.existsSync(manifestPath), report: fs.existsSync(reportPath) });
+  if (plan.state) writeState(stateFile, applyComparison(state, cmp, { plan: args.plan, suite: args.suite, now }));
 
   // manifest.json: IDs, titles, fetch times and warnings for every case written so far.
-  const manifestPath = path.join(outDir, 'manifest.json');
-  if (stateChanged || !fs.existsSync(manifestPath)) writeManifest();
+  if (plan.manifest) writeManifest();
   function writeManifest() {
   const previous = fs.existsSync(manifestPath) ? (JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as { cases?: ManifestCase[] }) : {};
   const merged = new Map((previous.cases ?? []).map((c) => [c.id, c]));
@@ -200,14 +202,21 @@ async function main() {
   );
   }
 
-  const reportPath = path.join(outDir, 'sync-report.md');
-  fs.writeFileSync(reportPath, report, 'utf8');
+  if (plan.report) fs.writeFileSync(reportPath, report, 'utf8');
   console.log(
     `NEW ${cmp.added.length}, CHANGED ${cmp.changed.length}, REMOVED ${cmp.removed.length}, ` +
       `UNCHANGED ${cmp.unchanged.length + cmp.metadataOnly.length} (${cmp.metadataOnly.length} metadata-only), ` +
       `shared steps ${cmp.sharedSteps.length}`,
   );
-  console.log(`wrote ${toWrite.length} spec(s), ${cmp.changed.length} history file(s), ${stateChanged ? 'state.json, manifest.json, ' : '(state.json and manifest.json unchanged), '}${display(reportPath)}`);
+  const written = [
+    `${toWrite.length} spec(s)`,
+    `${cmp.changed.length} history file(s)`,
+    ...(plan.state ? ['state.json'] : []),
+    ...(plan.manifest ? ['manifest.json'] : []),
+    ...(plan.report ? [display(reportPath)] : []),
+  ];
+  const kept = [...(plan.state ? [] : ['state.json']), ...(plan.manifest ? [] : ['manifest.json']), ...(plan.report ? [] : ['sync-report.md'])];
+  console.log(`wrote ${written.join(', ')}` + (kept.length ? `; unchanged: ${kept.join(', ')} (nothing new, changed or removed)` : ''));
 }
 
 main().catch((e) => {

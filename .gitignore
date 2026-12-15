@@ -15,3 +15,6 @@ test-results/
 playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Local runtime logs (readiness guard audit log)
+.claude/logs/

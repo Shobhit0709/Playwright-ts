@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { compare, applyComparison, diffSteps } from '../../utils/sync';
+import { compare, applyComparison, diffSteps, hasChanges, planOutputs } from '../../utils/sync';
 import { hashContent, normalise, contentOf } from '../../utils/content-hash';
 import { A, B, B_CHANGED, C, D, baseState, content, fetched } from './fixtures/sync-state.fixture';
 
@@ -99,5 +99,35 @@ test.describe('diffSteps', () => {
   test('a deleted step shows as removed', () => {
     const rows = diffSteps([s('1', 'a'), s('2', 'b')], [s('1', 'a')]);
     expect(rows.map((r) => r.kind)).toEqual(['same', 'removed']);
+  });
+});
+
+test.describe('planOutputs: a run with nothing to record leaves the previous files alone', () => {
+  // Fabricated fixtures only (see fixtures/sync-state.fixture.ts). No Azure access.
+  const all = { state: true, manifest: true, report: true };
+  const none = { state: false, manifest: false, report: false };
+
+  test('NEW 0, CHANGED 0, REMOVED 0 (everything unchanged): state, manifest and sync-report.md are not rewritten', () => {
+    const cmp = compare(baseState(), [fetched(1001, 3, A), fetched(1002, 4, B), fetched(1003, 5, C), fetched(1004, 2, D)]);
+    expect([cmp.added.length, cmp.changed.length, cmp.removed.length]).toEqual([0, 0, 0]);
+    expect(hasChanges(cmp)).toBe(false);
+    expect(planOutputs(cmp, all)).toEqual({ state: false, manifest: false, report: false });
+  });
+
+  test('a file that does not exist yet is still written, the others are kept', () => {
+    const cmp = compare(baseState(), [fetched(1001, 3, A)], [1001]);
+    expect(planOutputs(cmp, { state: true, manifest: true, report: false })).toEqual({ state: false, manifest: false, report: true });
+    expect(planOutputs(cmp, none)).toEqual({ state: true, manifest: true, report: true });
+  });
+
+  test('NEW, CHANGED, REMOVED or a metadata-only rev move each trigger all three files', () => {
+    const fresh = compare(baseState(), [fetched(1001, 3, A), fetched(1006, 1, content('Fabricated case F', [['Do F', 'F']]))], [1001, 1006]);
+    const changed = compare(baseState(), [fetched(1002, 5, B_CHANGED)], [1002]);
+    const removed = compare(baseState(), [fetched(1001, 3, A)]); // 1002-1004 missing from the suite
+    const metadata = compare(baseState(), [fetched(1003, 9, C)], [1003]);
+    for (const cmp of [fresh, changed, removed, metadata]) {
+      expect(hasChanges(cmp)).toBe(true);
+      expect(planOutputs(cmp, all)).toEqual({ state: true, manifest: true, report: true });
+    }
   });
 });

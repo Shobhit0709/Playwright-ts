@@ -10,7 +10,8 @@
     "fetch": "tsx scripts/sync-testcases.ts",
     "typecheck": "tsc --noEmit",
     "sync": "tsx scripts/sync-testcases.ts",
-    "stale": "tsx scripts/stale-tests.ts"
+    "stale": "tsx scripts/stale-tests.ts",
+    "readiness:check": "tsx scripts/readiness-check.ts"
   },
   "keywords": [],
   "author": "",

@@ -38,6 +38,7 @@ Read-only; needs `AZURE_DEVOPS_ORG`, `AZURE_DEVOPS_PROJECT`, `AZURE_DEVOPS_PAT` 
   - NEW: in suite, not in state. CHANGED: hash differs. REMOVED: no longer in the suite. UNCHANGED: hash equal; listed as metadata-only if only the rev moved.
 - Spec files are written only for NEW and CHANGED cases. The previous version of a changed spec is kept as `specs/<suite>/history/TC-<id>.<oldRev>.md`. Removed cases are reported, never deleted (spec and tests stay).
 - `specs/<suite>/sync-report.md` lists counts, then each NEW / CHANGED (with before/after tables) / REMOVED case, and a "Needs manual check: shared steps" section: changes inside a shared step (compref) are not detected, so check those cases in Azure.
+- When a run finds nothing new, changed or removed (and no rev moved), `state.json`, `manifest.json` and `sync-report.md` are not rewritten, so the previous report stays and a no-op run leaves no diff. The counts are still printed.
 - Specs, `state.json`, `manifest.json`, history and the report are committed (reviewable text, no secrets). Review WARNING lines in a spec before automating it.
 
 ### Linking tests to their source case
@@ -45,6 +46,18 @@ Read-only; needs `AZURE_DEVOPS_ORG`, `AZURE_DEVOPS_PROJECT`, `AZURE_DEVOPS_PAT` 
 - Every test generated from an Azure case carries a comment above the test (or at the top of the file when all its tests share one case): `// source: TC-<id> rev <rev> hash <hash8>`, where `hash8` is the first 8 characters of that case's `contentHash` in `state.json`.
 - `npm run stale` lists tests whose hash no longer matches (STALE), whose case was REMOVED, or whose case is not in any state file (UNKNOWN). It never edits a test.
 - **A changed case is re-generated through the generator after human review of the diff in `sync-report.md`; the healer never changes expected results.**
+
+### Readiness review (which cases can be automated)
+
+The `readiness-reviewer` subagent (`.claude/agents/readiness-reviewer.md`) reads `specs/<suite>/TC-*.md` and decides, from the case text only, whether each case can be automated in a desktop web browser: READY, NEEDS_CLARIFICATION, NOT_PLAYWRIGHT or BLOCKED. It writes `specs/<suite>/readiness.json` and `readiness.md` and nothing else.
+
+- Run it by asking Claude Code, for example: `Use the readiness-reviewer agent on suite 154914` (default: cases that are NEW or CHANGED in `sync-report.md`, cases with no entry yet, and OUTDATED entries), `... review all`, or `... review TC-154916 to TC-154920`. `@agent-readiness-reviewer` also works. A new or edited agent file may need `/agents` or a restart to be picked up.
+- **It never edits specs or tests.** Its tools are Read, Glob, Grep and Write only (no commands, no browser). `scripts/hooks/readiness-guard.mjs` runs as a PreToolUse hook while the agent is active and fails closed (exit 2): it allows writes only to `specs/<digits>/readiness.json` and `readiness.md`, reads, globs and greps only under `specs/` (never `.env*`, `.auth/`, `.git/`), and blocks every other tool and any path that escapes the project. The one exception is the harness tool `SubagentHandback` (exact name only), which hands the agent's report back and touches no files; without it the agent could never deliver its report. The guard is unit-tested in `tests/unit/readiness-guard.spec.ts`. Project agent hooks only run after the workspace trust prompt has been accepted.
+- The guard appends one line per decision to `.claude/logs/readiness-guard.log` (git-ignored): ISO time, tool, project-relative path (lower-cased on Windows), ALLOW or BLOCK, short reason. No file contents, no secrets. A logging failure never changes a decision. Use it to confirm the hook fires inside the agent and to audit what the agent tried; the agent cannot read it.
+- Platform is decided from the title and the steps after step 1; a generic "Login to the Workpulse web application" step 1 is never evidence that a case is web.
+- `override` in `readiness.json` is a human decision `{verdict, note, by, date}`. Only people write it; the agent keeps it unchanged. It wins over the agent's verdict in counts and tables.
+- `specHash` is the case's `contentHash` from `state.json` at review time. If it no longer matches, the entry is OUTDATED and is re-reviewed on the next run.
+- After every review run `npm run readiness:check` (`-- --allow-unreviewed` for partial runs, `-- --suite <id>` when several suites exist). It checks: one verdict per case, counts add up to the suite size, every reason non-empty and one line, valid flags and complexity, `readiness.md` counts match the json, and no override was lost or changed compared with the last committed `readiness.json` (or `--baseline <file>`). It exits 1 on any error. If the agent changed anything other than the two readiness files (check `git status`), stop and tell the user.
 
 ## Writing tests
 

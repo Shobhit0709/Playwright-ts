@@ -97,6 +97,27 @@ export function compare(state: SuiteState | undefined, fetched: FetchedCase[], s
   return result;
 }
 
+/** True when the run found anything to record: NEW, CHANGED, REMOVED or a metadata-only rev move. */
+export function hasChanges(cmp: Comparison): boolean {
+  return cmp.added.length + cmp.changed.length + cmp.removed.length + cmp.metadataOnly.length > 0;
+}
+
+export interface OutputPlan {
+  state: boolean;
+  manifest: boolean;
+  report: boolean;
+}
+
+/**
+ * Which summary files a sync run should (re)write. When nothing is new, changed or removed
+ * (and no rev moved), the previous state.json, manifest.json and sync-report.md stay exactly as they are,
+ * so a no-op run leaves no diff. A file that does not exist yet is always written.
+ */
+export function planOutputs(cmp: Comparison, exists: OutputPlan): OutputPlan {
+  const changed = hasChanges(cmp);
+  return { state: changed || !exists.state, manifest: changed || !exists.manifest, report: changed || !exists.report };
+}
+
 /** Returns the state after a sync. Pure: the input state is not modified. */
 export function applyComparison(
   state: SuiteState | undefined,
