@@ -23,7 +23,8 @@ export default defineConfig({
   reporter: [['html', { open: 'never' }]],
   use: {
     baseURL: env.BASE_URL,
-    trace: 'on-first-retry',
+    // Keep evidence of intermittent failures (e.g. the setup login): trace and screenshot on failure.
+    trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },

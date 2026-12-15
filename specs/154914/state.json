@@ -1,0 +1,200 @@
+{
+  "plan": 128792,
+  "suite": 154914,
+  "hashVersion": 1,
+  "updatedAt": "2026-12-15T09:39:01.880Z",
+  "cases": {
+    "154916": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:46.11Z",
+      "contentHash": "52a1ec114064c8992456ebcea040538f2b83b4cacc6803012339addd07f08d7a",
+      "title": "Verify user can create an Audit workflow as Draft with valid name, module and form",
+      "fetchedAt": "2026-12-15T09:38:59.390Z",
+      "content": {
+        "title": "Verify user can create an Audit workflow as Draft with valid name, module and form",
+        "priority": "1",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Name: Audit_DD Food Quality - QA; Module: Audit; Form: DD_Foodquality",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Click New Workflow",
+            "expected": "Workflow creation screen opens with name, module and form fields"
+          },
+          {
+            "action": "Select module Audit, select form DD_Foodquality, enter the name and save without publishing",
+            "expected": "Workflow is saved as Draft, version v1, and listed in the Workflows list"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154917": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:53.89Z",
+      "contentHash": "3ae2ef2d2fda580d79655203185672e51e3bd18688fadb530c7e0757b7dafd51",
+      "title": "Verify mandatory validation is displayed when workflow name is blank",
+      "fetchedAt": "2026-12-15T09:38:59.390Z",
+      "content": {
+        "title": "Verify mandatory validation is displayed when workflow name is blank",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Name: (blank)",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Click New Workflow",
+            "expected": "Creation screen opens"
+          },
+          {
+            "action": "Leave name blank and click Save",
+            "expected": "A required-field validation message is shown and the workflow is not saved"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154918": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:54.41Z",
+      "contentHash": "53f52a63e8ff880ac9ee9eb7d6e9855c91d23074e74a0696f15ff18db4660079",
+      "title": "Verify workflow name accepts minimum (1 char) and maximum allowed characters and rejects above maximum",
+      "fetchedAt": "2026-12-15T09:38:59.390Z",
+      "content": {
+        "title": "Verify workflow name accepts minimum (1 char) and maximum allowed characters and rejects above maximum",
+        "priority": "3",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Name: A; Name at maximum length; Name at maximum+1 length",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Click New Workflow",
+            "expected": "Creation screen opens"
+          },
+          {
+            "action": "Enter 1 character name and save",
+            "expected": "Workflow saves"
+          },
+          {
+            "action": "Enter name at maximum length and save",
+            "expected": "Workflow saves"
+          },
+          {
+            "action": "Enter name at maximum+1 length",
+            "expected": "Entry is blocked or a length validation message is shown"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154919": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:54.79Z",
+      "contentHash": "4e289c1e71068a5ccb4a7eee4dc7b4f755f41c058ab46f73afe91c610fa32157",
+      "title": "Verify duplicate workflow name is handled when creating a workflow",
+      "fetchedAt": "2026-12-15T09:38:59.390Z",
+      "content": {
+        "title": "Verify duplicate workflow name is handled when creating a workflow",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Name: Audit_DD Food Quality - QA (already exists)",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Click New Workflow",
+            "expected": "Creation screen opens"
+          },
+          {
+            "action": "Enter an existing workflow name and save",
+            "expected": "A duplicate-name validation is shown or the behavior defined by the requirement is observed; no silent duplicate is created"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    },
+    "154920": {
+      "rev": 1,
+      "lastSeenRev": 1,
+      "changedDate": "2026-12-11T11:55:55.147Z",
+      "contentHash": "58ef738e179eb2e82931a32959b82e78ce396df710b1f544001e8ed3ec3b82cd",
+      "title": "Verify audit form dropdown lists only forms available to the Audit module and is mandatory",
+      "fetchedAt": "2026-12-15T09:38:59.390Z",
+      "content": {
+        "title": "Verify audit form dropdown lists only forms available to the Audit module and is mandatory",
+        "priority": "2",
+        "prerequisites": "User has access to Unified Plan configuration. DD_Foodquality audit form exists.",
+        "testData": "Form: (none selected)",
+        "otherSections": [],
+        "description": "",
+        "steps": [
+          {
+            "action": "Login to the Workpulse web application with valid credentials",
+            "expected": "The user is logged in successfully and the home screen is displayed"
+          },
+          {
+            "action": "Navigate to Unified Plan > Configuration > Workflows",
+            "expected": "The relevant screen opens without errors"
+          },
+          {
+            "action": "Click New Workflow",
+            "expected": "Creation screen opens"
+          },
+          {
+            "action": "Open the form dropdown",
+            "expected": "Audit forms are listed"
+          },
+          {
+            "action": "Save without selecting a form",
+            "expected": "A required-field validation is displayed"
+          }
+        ]
+      },
+      "hasSharedSteps": false,
+      "removedAt": null
+    }
+  }
+}

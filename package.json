@@ -7,8 +7,10 @@
     "test": "playwright test --project=unit",
     "e2e": "playwright test --project=chromium",
     "e2e:single-attempt": "tsx scripts/run-single-attempt.ts",
-    "fetch": "tsx scripts/fetch-testcases.ts",
-    "typecheck": "tsc --noEmit"
+    "fetch": "tsx scripts/sync-testcases.ts",
+    "typecheck": "tsc --noEmit",
+    "sync": "tsx scripts/sync-testcases.ts",
+    "stale": "tsx scripts/stale-tests.ts"
   },
   "keywords": [],
   "author": "",
