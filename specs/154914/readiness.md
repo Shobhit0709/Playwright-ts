@@ -1,17 +1,17 @@
 # Readiness review: suite 154914
 
-Reviewed on 2026-12-15. Scope: TC-154921 to TC-154925 and TC-154927 to TC-154946 (25 cases); the other 11 entries are unchanged.
+Reviewed on 2026-12-15. Scope: TC-154947 to TC-154963, TC-154965 to TC-154967 and TC-154969 to TC-154973 (25 cases) reviewed in this run; the 36 earlier entries were kept as they were.
 
 ## Counts
 
 | Verdict | Cases |
 |---|---|
-| READY | 6 |
-| NEEDS_CLARIFICATION | 27 |
-| NOT_PLAYWRIGHT | 2 |
-| BLOCKED | 1 |
+| READY | 7 |
+| NEEDS_CLARIFICATION | 41 |
+| NOT_PLAYWRIGHT | 7 |
+| BLOCKED | 6 |
 | OUTDATED | 0 |
-| UNREVIEWED | 73 |
+| UNREVIEWED | 48 |
 
 ## READY
 
@@ -23,6 +23,7 @@ Reviewed on 2026-12-15. Scope: TC-154921 to TC-154925 and TC-154927 to TC-154946
 | 154922 | Verify severity threshold boundary values are validated in AI Submission Review rule | Steps 4-5: values to enter are listed (0, 1, 99, 100 accepted; -1, 101 and abc rejected with a validation message), nothing is saved; needs a Draft workflow to open. | login_only_step1 | S |
 | 154923 | Verify Score % trigger can be added with a threshold (score 80 or below) | Step 4: Test Data gives rule Score %, operator <= and value 80, and "Rule is saved and shown in the workflow with its condition" is verifiable; use a Draft workflow created by the test. | deletes_or_changes_data, login_only_step1 | M |
 | 154943 | Verify passing audit (all Yes, score 100%) does not create a work item | Step 3: all answers Yes gives a specific expected result ("No action needed. Nothing in this audit needs a work item", rules checked 2 of 2) and step 4 checks no new work item; relies on the prerequisite published workflow for DD_Foodquality at AD-0001 Edison. | creates_data, depends_on_other_case, login_only_step1 | M |
+| 154953 | Verify required validation prevents submitting an incomplete audit and no work item is created | Step 3: clicking Submit with mandatory questions unanswered has a verifiable result ("Validation jumps to the first incomplete category and nothing is submitted") on the DD_Foodquality form; single validation, nothing is saved. | login_only_step1 | S |
 
 ## NEEDS_CLARIFICATION
 
@@ -53,7 +54,21 @@ Reviewed on 2026-12-15. Scope: TC-154921 to TC-154925 and TC-154927 to TC-154946
 | 154944 | Verify Score % rule fires at boundary score 80 and does not fire at 81 | Step 3: "Submit audits scoring 80 or below" does not say which answers produce scores 79, 80 and 81 on DD_Foodquality; how is each exact score reached? | creates_data, depends_on_other_case, login_only_step1 | L |
 | 154945 | Verify AI Submission Review fires only when severity >= 50 | Step 3: "Submit an audit producing severity below 50" does not say which answers or content produce severity 49 or 50, which an AI review decides; how is each severity reached? | creates_data, depends_on_other_case, login_only_step1 | L |
 | 154946 | Verify results screen displays Rules checked with severity, reason and timestamp | Step 3: "Submit a failing audit" does not say which answers are entered, and "Results screen lists each rule with status, severity/score, AI reasoning and time" gives no specific values or format to assert; what exactly is expected? | creates_data, depends_on_other_case, login_only_step1 | M |
+| 154947 | Verify work item header details (title, rule, location, owner, priority, SLA, due, age) | Step 4: "Open the new work item" does not say which work item, since step 2 only opens the form and no step submits the failing audit; "Header shows title, rule badge, form, location Edison, owner, priority, steps 0/N, due, SLA and age" gives no expected values. Which work item and which values? | depends_on_other_case, login_only_step1 | M |
+| 154948 | Verify work item Activity Trail records the firing rule and location | Step 4: "Open the work item and view Activity Trail" does not say which work item, and the expected entry uses placeholders for the rule, location and form; which work item and which exact rule, location and form values are expected? | depends_on_other_case, login_only_step1 | M |
+| 154949 | Verify repeat failing audit at same location and form joins existing open work item | Step 3: "Submit a second failing audit at the same location while a work item is open" does not say which answers make it fail or how the first open work item is created; step 4 "Completed steps are copied as new steps; open steps are only flagged" depends on a work item state that is not defined. Which answers and which starting state? | creates_data, depends_on_other_case, login_only_step1 | L |
+| 154950 | Verify failing audit at a different location creates a separate work item | Step 3: "Submit failing audit at a second location" does not say which second location or which answers make the audit fail; Test Data only says "Locations: AD-0001 Edison and another registered location". Which location and answers? | creates_data, depends_on_other_case, login_only_step1 | M |
+| 154951 | Verify 180-day look-back history is applied by the AI Submission Review rule | Step 3: "Submit audits for a location with failing history inside 180 days" does not say which locations hold history inside and outside 180 days or how it is created, and "History is considered in severity reasoning" is an AI judgement with no verifiable value; which locations and what is asserted? Also applies, lower priority: BLOCKED, because history older than 180 days cannot be created in the test. | creates_data, depends_on_other_case, login_only_step1 | L |
+| 154952 | Verify work item is not created when audit is saved as draft/in progress | Step 3: "Start audit, fill answers but do not submit" does not say which location or answers, nor how the audit is left In Progress; which values, and how is "no work item is created" checked against a baseline? | login_only_step1 | M |
+| 154954 | Verify Approve, Reject and Flag actions on a Pending Approval work item | Step 5: "On another work item click Reject and Flag" does not say which work item or whether Reject and Flag are one or two actions, and step 4 "Open the work item and click Approve" does not say which work item; "Status/flag are updated and recorded in the activity trail" gives no values. Which items and which statuses? Also applies, lower priority: BLOCKED, because work items in Pending Approval must already exist. | deletes_or_changes_data, depends_on_other_case, login_only_step1 | L |
+| 154955 | Verify steps are assigned to the configured assignee (Location Manager) after approval | Step 4: "Approve the work item and view steps" does not say which work item, and "Each step shows Assigned to the Location Manager (sequential steps only active in order)" does not name the user who is the Location Manager of Edison; which work item and which user name? | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
+| 154956 | Verify Ticket step: create/open ticket and close it to complete the step | Step 3: "Open the Ticket step and click View ticket" expects "Desk ticket opens" without saying whether this is a web page or the Desk app, and step 4 "Change status to Closed with a note" gives no note text; where does the ticket open and what note is entered? | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
+| 154957 | Verify Audit step: start and submit the linked audit completes the step | Step 3: "Open the Audit step, click Start audit, fill and submit the audit" does not say which answers are entered; Test Data "Audit answers valid" is not a value. Which answers? | creates_data, deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
+| 154958 | Verify Quiz step completes after submitting the quiz regardless of passing score as configured | Step 4: "Score is displayed and step status updates as per configuration" does not say which score or status is expected, and step 3 gives no answers for the True/False, Single, Multiple, Ranking, Date and Date Time questions; which answers, score and status? | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
+| 154959 | Verify Quiz question types validation (unanswered, invalid ranking, invalid date) | Step 4: "Enter duplicate ranking and invalid date" does not say which values, Test Data "Unanswered; duplicate rank; future/invalid date" gives no concrete date, and "Validation messages are displayed" gives no message text; which values and messages? | depends_on_other_case, login_only_step1 | M |
 | 154964 | Verify Assessment step flow: evaluator stages and employee sign-off | Steps 3-4: which user performs each action, given the prerequisite says all steps are assigned to the logged-in user while Test Data names evaluator Dev Nagar and employee Nitisha; what comment text and signature are entered in step 3; and how does the employee complete sign-off in step 4 (which control, and does it need a separate login)? Also applies, lower priority: BLOCKED, because the prerequisite approved work item must already exist and a second user is needed. | deletes_or_changes_data, needs_second_role_or_user, depends_on_other_case, login_only_step1 | L |
+| 154966 | Verify work item progress counter, status and Closed state after all steps are complete | Step 3: "Complete all steps" does not say how each step type is completed or with which data, and step 4 "Status moves to Completed/Closed as per closed-loop setting" is two possible results depending on a setting that is not stated; which steps, values, setting and final status? | deletes_or_changes_data, depends_on_other_case, login_only_step1 | L |
+| 154967 | Verify Add Step, reorder and delete step in a work item | Step 3: "Click Add Step and add a task" does not say which task type or name (Test Data "Add a General Task" gives no fields), and the title mentions reorder but no step reorders a step; what is entered and how is reorder performed and verified? | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
 | 154989 | Verify web notification deeplink for a logged-out user redirects after login | Step 3: which notification link is used and how is it obtained, how does the user get logged out, and which work item is the target? Test Data only says "Notification link". | depends_on_other_case, login_only_step1 | M |
 
 ## NOT_PLAYWRIGHT
@@ -61,12 +76,22 @@ Reviewed on 2026-12-15. Scope: TC-154921 to TC-154925 and TC-154927 to TC-154946
 | ID | Title | Reason | Flags | Complexity |
 |---|---|---|---|---|
 | 154968 | Verify failing audit submitted from Android app creates a work item | Title and step 1: the audit is submitted from the Audit app on an Android device (steps 2-4); web is used only in step 5. | creates_data, depends_on_other_case, multi_platform | L |
+| 154969 | Verify failing audit submitted from iOS app creates a work item | Title and step 1: "Login to the Workpulse Audit app on an iOS device with valid credentials"; the audit is submitted in the Audit app on iOS (steps 2-4) and web is used only in step 5. | creates_data, depends_on_other_case, multi_platform | L |
+| 154970 | Verify passing audit submitted from Android app does not create a work item | Title and step 1: "Login to the Workpulse Audit app on an Android device with valid credentials"; the audit is submitted in the Audit app on Android (steps 2-3) and web is used only in step 4. | creates_data, depends_on_other_case, multi_platform | M |
+| 154971 | Verify passing audit submitted from iOS app does not create a work item | Title and step 1: "Login to the Workpulse Audit app on an iOS device with valid credentials"; the audit is submitted in the Audit app on iOS (steps 2-3) and web is used only in step 4. | creates_data, depends_on_other_case, multi_platform | M |
+| 154972 | Verify work item list and details UI on Android Audit app | Title and step 1: "Login to the Workpulse Audit app on an Android device with valid credentials"; every step is in the Audit app on Android. | depends_on_other_case | M |
+| 154973 | Verify work item list and details UI on iOS Audit app | Title and step 1: "Login to the Workpulse Audit app on an iOS device with valid credentials"; every step is in the Audit app on iOS. | depends_on_other_case | M |
 | 155009 | Verify step assigned to a pin user is shown and can be completed from the Audit app | Title and step 2: "Open Audit app > Work Items" and the pin user login in step 3 use the Audit app, not the web application. | deletes_or_changes_data, needs_second_role_or_user, depends_on_other_case, multi_platform | L |
 
 ## BLOCKED
 
 | ID | Title | Reason | Flags | Complexity |
 |---|---|---|---|---|
+| 154960 | Verify Knowledge step completes only after the article is opened and read | Step 2: the prerequisite "An approved work item with all steps assigned to the logged-in user exists" with a Knowledge step can only be created by another case or manual work; steps 3 and 4 ("Article content loads") are otherwise clear. | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
+| 154961 | Verify General Task step requires root cause and Mark Complete | Step 2: the prerequisite "An approved work item with all steps assigned to the logged-in user exists" with a General Task step can only be created by another case or manual work; steps 3 and 4 ("Validation requires root cause", root cause "QA test") are otherwise clear. | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
+| 154962 | Verify Corrective Action step completes after answering the items | Step 2: the prerequisite "An approved work item with all steps assigned to the logged-in user exists" with a Corrective Action step can only be created by another case or manual work; steps 3 and 4 ("Answer dialog opens", answer Yes) are otherwise clear. | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
+| 154963 | Verify Training step completes after required viewing time and Complete action | Step 2: the prerequisite "An approved work item with all steps assigned to the logged-in user exists" with a Training step (timer 120 seconds) can only be created by another case or manual work; steps 3 and 4 ("Complete is disabled") are otherwise clear. | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
+| 154965 | Verify sequential step cannot be started before the previous sequential step is done | Step 2: the prerequisite "An approved work item with all steps assigned to the logged-in user exists" with sequential steps 9, 10 and 11 can only be created by another case or manual work; steps 3 and 4 ("Step 10 is locked/disabled") are otherwise clear. | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
 | 155011 | Verify session timeout during work item step submission shows login and preserves nothing unsaved | Step 3: "Let the session expire" needs control of the session or environment, and the prerequisite approved work item must already exist. | deletes_or_changes_data, depends_on_other_case, login_only_step1 | M |
 
 ## OUTDATED
@@ -75,11 +100,12 @@ _None._
 
 ## Suggested pilot order
 
-Only 6 READY cases exist.
+Only 7 READY cases exist, so the list has 7 entries.
 
-1. 154917, Verify mandatory validation is displayed when workflow name is blank, read-only validation on one screen with no setup.
-2. 154922, Verify severity threshold boundary values are validated in AI Submission Review rule, validation only, nothing saved.
-3. 154916, Verify user can create an Audit workflow as Draft with valid name, module and form, creates one record with a unique name.
-4. 154921, Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days, edits one Draft workflow created by the test.
-5. 154923, Verify Score % trigger can be added with a threshold (score 80 or below), edits one Draft workflow created by the test.
-6. 154943, Verify passing audit (all Yes, score 100%) does not create a work item, submits an audit and depends on a pre-existing published workflow.
+1. 154917, Verify mandatory validation is displayed when workflow name is blank, single validation on one screen with no data created.
+2. 154922, Verify severity threshold boundary values are validated in AI Submission Review rule, validation only and nothing is saved.
+3. 154953, Verify required validation prevents submitting an incomplete audit and no work item is created, single validation with nothing submitted.
+4. 154916, Verify user can create an Audit workflow as Draft with valid name, module and form, creates one record with a unique name.
+5. 154921, Verify AI Submission Review trigger can be added with severity threshold 50 and look-back 180 days, changes one Draft workflow.
+6. 154923, Verify Score % trigger can be added with a threshold (score 80 or below), changes one Draft workflow.
+7. 154943, Verify passing audit (all Yes, score 100%) does not create a work item, submits an audit and relies on the prerequisite published workflow.
