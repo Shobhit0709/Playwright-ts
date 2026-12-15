@@ -1,7 +1,8 @@
 /**
  * Verifies specs/<suite>/readiness.json (written by the readiness-reviewer agent):
  * one verdict per case, counts add up to the suite size, every reason non-empty,
- * no human override lost or changed, readiness.md counts match the json.
+ * every phrase in double quotes in a reason appears in that case's TC-<id>.md
+ * (whitespace and case ignored), no human override lost or changed, readiness.md counts match the json.
  *
  *   npm run readiness:check -- [--suite 154914] [--allow-unreviewed] [--baseline <file>]
  *
@@ -79,11 +80,21 @@ if (baselineFile) {
   }
 }
 
+// Spec texts for the quote check (only for IDs that appear in readiness.json).
+const specTexts = new Map<number, string>();
+if (Array.isArray(entries)) {
+  for (const e of entries as { id?: unknown }[]) {
+    if (typeof e?.id !== 'number' || !Number.isInteger(e.id)) continue;
+    const file = path.join(dir, `TC-${e.id}.md`);
+    if (fs.existsSync(file)) specTexts.set(e.id, fs.readFileSync(file, 'utf8'));
+  }
+}
+
 const mdPath = path.join(dir, 'readiness.md');
 const markdown = fs.existsSync(mdPath) ? fs.readFileSync(mdPath, 'utf8') : undefined;
 const errorsExtra = markdown === undefined ? [`specs/${suite}/readiness.md not found`] : [];
 
-const result = checkReadiness({ entries, suiteCases, baseline, markdown, allowUnreviewed: process.argv.includes('--allow-unreviewed') });
+const result = checkReadiness({ entries, suiteCases, baseline, markdown, specTexts, allowUnreviewed: process.argv.includes('--allow-unreviewed') });
 result.errors.push(...errorsExtra);
 
 console.log(`Readiness check: suite ${suite} (${result.suiteSize} cases)`);
@@ -91,6 +102,8 @@ console.log(
   [...VERDICTS.map((v) => `${v} ${result.counts[v]}`), `UNREVIEWED ${result.unreviewed.length}`, `OUTDATED ${result.outdated.length}`].join(' | '),
 );
 console.log(`Override baseline: ${baselineSource}`);
+const quoteErrors = result.errors.filter((e) => e.includes('quoted text not found') || e.includes('cannot check the quotes')).length;
+console.log(`Quote check: ${specTexts.size} spec file(s) read, ${quoteErrors} problem(s)`);
 if (result.outdated.length) console.log(`OUTDATED (spec changed since review; re-reviewed on the next run): ${result.outdated.map((i) => `TC-${i}`).join(', ')}`);
 if (result.unreviewed.length && result.unreviewed.length <= 15) console.log(`UNREVIEWED: ${result.unreviewed.map((i) => `TC-${i}`).join(', ')}`);
 for (const w of result.warnings) console.log(`WARNING: ${w}`);

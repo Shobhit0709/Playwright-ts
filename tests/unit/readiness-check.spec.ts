@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { checkReadiness, parseMarkdownCounts, stableStringify, type Override } from '../../utils/readiness';
-import { entry, fullReview, hash, markdownFor, suite } from './fixtures/readiness.fixture';
+import { checkReadiness, extractQuotes, missingQuotes, normaliseForQuote, parseMarkdownCounts, stableStringify, type Override } from '../../utils/readiness';
+import { entry, fullReview, hash, markdownFor, specText, suite } from './fixtures/readiness.fixture';
 
 // All data here is fabricated (see fixtures/readiness.fixture.ts).
 const check = (entries: unknown, extra: Record<string, unknown> = {}) =>
@@ -143,4 +143,76 @@ test.describe('readiness.md', () => {
 
 test('stableStringify ignores key order', () => {
   expect(stableStringify({ b: 1, a: { d: 2, c: 3 } })).toBe(stableStringify({ a: { c: 3, d: 2 }, b: 1 }));
+});
+
+test.describe('quote check: quoted phrases in a reason must come from the spec', () => {
+  // Fabricated spec texts and reasons (see fixtures/readiness.fixture.ts).
+  const specs = (text: string) => new Map([[2001, text], [2002, specText([['Other action', 'Other result']])], [2003, specText([])], [2004, specText([])]]);
+  const only = (reason: string, spec: string) => {
+    const entries = fullReview();
+    entries[0] = entry(2001, { reason });
+    return check(entries, { specTexts: specs(spec) });
+  };
+  const spec = specText([['Open the Fabricated page', 'The fabricated list is shown'], ['Click Save', 'Saved | with a pipe']]);
+
+  test('a verbatim quote passes', () => {
+    expect(only('Step 2: "The fabricated list is shown" is vague', spec).errors).toEqual([]);
+  });
+
+  test('case, extra whitespace, non-breaking spaces and curly quotes do not matter', () => {
+    expect(only('Step 1: \u201cOPEN  THE\u00a0fabricated page\u201d and "click save"', spec).errors).toEqual([]);
+  });
+
+  test('a markdown-escaped pipe in the spec matches a plain pipe in the quote', () => {
+    const escaped = specText([['Click Save', 'Saved \\| with a pipe']]);
+    expect(only('Step 1: "Saved | with a pipe"', escaped).errors).toEqual([]);
+  });
+
+  test('a quote that is not in the spec is an ERROR naming the case and the quote', () => {
+    const r = only('Step 2: "The list shows all items" is vague', spec);
+    expect(r.errors).toEqual(['TC-2001: quoted text not found in TC-2001.md: "The list shows all items"']);
+  });
+
+  test('each quote is checked: one good and one bad gives exactly one error', () => {
+    const r = only('Step 1: "Click Save" then "Click Cancel"', spec);
+    expect(r.errors).toEqual(['TC-2001: quoted text not found in TC-2001.md: "Click Cancel"']);
+  });
+
+  test('a quote that exists only in another case spec is an error', () => {
+    const r = only('Step 1: "Other action"', spec); // 2002 has it, 2001 does not
+    expect(r.errors).toEqual(['TC-2001: quoted text not found in TC-2001.md: "Other action"']);
+  });
+
+  test('an ellipsis may skip text, but every fragment must be in the spec', () => {
+    expect(only('Step 1: "Open the ... page"', spec).errors).toEqual([]);
+    expect(only('Step 1: "Open the \u2026 page"', spec).errors).toEqual([]);
+    expect(only('Step 1: "Open the ... missing"', spec).errors).toEqual(['TC-2001: quoted text not found in TC-2001.md: "Open the ... missing"']);
+  });
+
+  test('a reason without quotes needs no spec text; a missing spec file with a quote is an error', () => {
+    const noQuotes = fullReview();
+    const specsMap = new Map<number, string>(); // no spec files at all
+    expect(check(noQuotes, { specTexts: specsMap }).errors).toEqual([]);
+    const quoted = fullReview();
+    quoted[0] = entry(2001, { reason: 'Step 1: "anything"' });
+    expect(check(quoted, { specTexts: specsMap }).errors).toEqual(['TC-2001: spec file TC-2001.md not found, cannot check the quotes in the reason']);
+  });
+
+  test('an unbalanced double quote is only a warning', () => {
+    const r = only('Step 1: the "Open page is vague', spec);
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toContain('TC-2001: reason has an unbalanced double quote');
+  });
+
+  test('without specTexts the quote check is skipped', () => {
+    const entries = fullReview();
+    entries[0] = entry(2001, { reason: 'Step 1: "text that is nowhere"' });
+    expect(check(entries).errors).toEqual([]);
+  });
+
+  test('helpers: extractQuotes, missingQuotes, normaliseForQuote', () => {
+    expect(extractQuotes('a "one" b \u201ctwo\u201d c "" d')).toEqual(['one', 'two']);
+    expect(missingQuotes('"alpha" and "beta"', 'only ALPHA here')).toEqual(['beta']);
+    expect(normaliseForQuote('  A\u00a0 B\n\tC \\| \u2019 ')).toBe("a b c | '");
+  });
 });

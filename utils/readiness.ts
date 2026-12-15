@@ -52,6 +52,8 @@ export interface CheckInput {
   baseline?: unknown;
   /** Text of readiness.md, to compare its counts with the json. */
   markdown?: string;
+  /** Text of each case's spec file (TC-<id>.md), by ID. When given, every quoted phrase in a reason must appear in it. */
+  specTexts?: Map<number, string>;
   /** Partial run: cases without an entry are reported as UNREVIEWED instead of failing. */
   allowUnreviewed: boolean;
 }
@@ -83,6 +85,38 @@ export function stableStringify(value: unknown): string {
       .join(',')}}`;
   }
   return JSON.stringify(value);
+}
+
+/** Lower-case, NFC, non-breaking spaces and typographic quotes unified, markdown pipe escapes removed, whitespace collapsed. */
+export function normaliseForQuote(text: string): string {
+  return text
+    .normalize('NFC')
+    .replace(/\u00a0/g, ' ')
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/\\\|/g, '|')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+/** Phrases inside "straight" or “curly” double quotes. */
+export function extractQuotes(reason: string): string[] {
+  const out: string[] = [];
+  for (const m of reason.matchAll(/"([^"]+)"|\u201c([^\u201d]+)\u201d/g)) out.push((m[1] ?? m[2]).trim());
+  return out.filter((q) => q !== '');
+}
+
+/**
+ * Quoted phrases of `reason` that are NOT in `specText` (whitespace and case are ignored).
+ * A quote may skip text with "..." or an ellipsis; each fragment around the gap must then appear.
+ */
+export function missingQuotes(reason: string, specText: string): string[] {
+  const haystack = normaliseForQuote(specText);
+  return extractQuotes(reason).filter((quote) => {
+    const fragments = quote.split(/\.{3}|\u2026/).map(normaliseForQuote).filter((f) => f !== '');
+    return fragments.length === 0 || !fragments.every((f) => haystack.includes(f));
+  });
 }
 
 /** Reads rows like "| READY | 3 |" from the Counts table in readiness.md. */
@@ -176,6 +210,21 @@ export function checkReadiness(input: CheckInput): CheckResult {
   result.unreviewed.sort((a, b) => a - b);
   if (counted + missing.length !== result.suiteSize) {
     errors.push(`counts do not add up: ${counted} reviewed + ${missing.length} without a verdict != suite size ${result.suiteSize}`);
+  }
+
+  // 3b. Every quoted phrase in a reason must come from that case's spec.
+  if (input.specTexts) {
+    for (const [id, list] of byId) {
+      const reason = isObject(list[0]) ? list[0].reason : undefined;
+      if (typeof reason !== 'string') continue;
+      if ((reason.match(/"/g) ?? []).length % 2 === 1) warnings.push(`TC-${id}: reason has an unbalanced double quote`);
+      const spec = input.specTexts.get(id);
+      if (spec === undefined) {
+        if (extractQuotes(reason).length) errors.push(`TC-${id}: spec file TC-${id}.md not found, cannot check the quotes in the reason`);
+        continue;
+      }
+      for (const quote of missingQuotes(reason, spec)) errors.push(`TC-${id}: quoted text not found in TC-${id}.md: "${quote}"`);
+    }
   }
 
   // 4. No override lost or changed since the baseline.

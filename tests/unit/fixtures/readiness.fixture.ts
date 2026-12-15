@@ -42,3 +42,7 @@ export function fullReview(): ReadinessEntry[] {
 
 export const markdownFor = (counts: Record<string, number>) =>
   ['## Counts', '', '| Verdict | Cases |', '|---|---|', ...Object.entries(counts).map(([k, v]) => `| ${k} | ${v} |`), ''].join('\n');
+
+/** FABRICATED spec text for the quote check: a markdown table like the real specs, with invented steps. */
+export const specText = (rows: [string, string][]) =>
+  ['# TC-2001: Fabricated', '', '## Steps', '', '| # | Action | Expected result |', '|---|---|---|', ...rows.map(([a, e], i) => `| ${i + 1} | ${a} | ${e} |`), ''].join('\n');
