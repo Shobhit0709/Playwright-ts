@@ -15,7 +15,7 @@ How the pieces fit together. Rules for writing tests are in `CLAUDE.md`; the rul
 | `config/` | `policy.json` (enforced rules), `suite-map.json` (suite -> folders), `pilot.json` (first cases and their hold status). |
 | `reports/generate/`, `reports/verify/`, `reports/heal/` | One JSON report per case per step (`TC-<id>.json`). Committed, reviewable, never secret. |
 | `bugs/` | Bug drafts when the app differs from a case. |
-| `utils/` | Shared code: sync, readiness check, source links, suite map, `reports.ts` (report types and validators), `unique-name.ts`. |
+| `utils/` | Shared code: sync, readiness check, source links, suite map, `reports.ts` (report types and validators), `unique-name.ts`, `cleanup.ts` (safety rules and registry for removing test data), `fixtures.ts` (the `test` with the `cleanup` fixture), `summary.ts` (builds and renders the HTML summary). |
 | `scripts/` | Maintenance scripts and the two agent write guards (`scripts/hooks/readiness-guard.mjs`, `generator-guard.mjs`). |
 | `.claude/agents/`, `.claude/commands/` | The `readiness-reviewer` and `test-generator` agents; commands (empty for now). |
 | `docs/` | This file. |

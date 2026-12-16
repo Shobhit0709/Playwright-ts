@@ -16,7 +16,9 @@
     "pageobjects:check": "tsx scripts/pageobjects-check.ts",
     "verify": "tsx scripts/verify.ts",
     "heal:scope": "tsx scripts/heal-scope.ts",
-    "heal:check": "tsx scripts/heal-check.ts"
+    "heal:check": "tsx scripts/heal-check.ts",
+    "cleanup": "tsx scripts/cleanup-workflows.ts",
+    "report": "tsx scripts/report-html.ts"
   },
   "keywords": [],
   "author": "",

@@ -14,6 +14,15 @@ const check = (name: string, over: Partial<Parameters<typeof checkTestFile>[0]> 
 const rules = (name: string, over = {}) => check(name, over).findings.map((f) => f.rule);
 
 test.describe('verify rule checks (fabricated fixtures, case 900001)', () => {
+  test.describe('cleanup of created data', () => {
+    test('uniqueName() without cleanup.register is rejected', () => expect(rules('cleanup-missing')).toContain('cleanup-missing'));
+    test('a create...() call without cleanup.register is rejected', () => expect(rules('cleanup-create-call')).toContain('cleanup-missing'));
+    test('registered cleanup with the fixture import has no findings', () => expect(check('cleanup-ok').findings).toEqual([]));
+    test('cleanup.register without importing test from utils/fixtures is rejected', () => expect(rules('cleanup-no-fixture')).toContain('cleanup-fixture-missing'));
+    test('creation words inside comments do not count', () => expect(check('cleanup-comment-only').findings).toEqual([]));
+    test('a test that creates nothing needs no cleanup', () => expect(rules('good')).not.toContain('cleanup-missing'));
+  });
+
   test('a good test has no findings; comments mentioning banned words are ignored', () => {
     expect(check('good').findings).toEqual([]);
     expect(check('good').singleAttempt).toBe(false);

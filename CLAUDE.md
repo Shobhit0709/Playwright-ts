@@ -21,11 +21,13 @@ Playwright + TypeScript end-to-end tests for ROS (Restaurant Operating System).
 
 - `npm test` - unit tests only (`tests/unit`, no browser).
 - `npm run e2e` - browser tests (setup + chromium). Excludes tests tagged `@single-attempt`.
+- `npm run report` - rebuilds the HTML summary `reports/summary/index.html` (cases, automated, working, failing, cannot be automated, last e2e run) from repository files only; no QA, no Azure. It is also rebuilt automatically at the end of every `npm run e2e` by `reporters/summary-reporter.ts` (a run with only unit tests does not touch it). The folder is git-ignored.
 - `npm run e2e:single-attempt` - runs `@single-attempt` tests only, once, with no retries. Run it only when the user explicitly asks.
 - `npm run typecheck` - `tsc --noEmit` over the whole project.
 - `npm run sync -- --plan 128792 --suite 154914 [--ids 154916-154920] [--dry-run]` - sync Azure DevOps test cases into markdown specs and report what changed (see below). `npm run fetch` is an alias.
 - `npm run verify -- --ids 154917 [--dry-run] [--include-single-attempt]` - verifier, pure code (see "Verify" below). `--dry-run` never starts the browser.
 - `npm run heal:scope -- --id <id>` - prepares one heal attempt (scope for the healer guard, "before" snapshot); `npm run heal:check -- --id <id> --before <dir> --after .` - blocks a heal that broke the healing rules (see "Heal" below). `npm run pageobjects:check -- --mode heal --before <dir> --after <dir>` runs only the page-object part.
+- `npm run cleanup -- [--max 5] [--min-age 30]` - sweeper for leftover `AUTO-` workflows on QA (backstop when a test's own cleanup did not run). Dry run by default (reads QA, changes nothing). `npm run cleanup -- --delete --expect <N>` deletes the N workflows the dry run listed, only never-published Drafts named `AUTO-...` older than the minimum age, and stops at the first surprise. Run `--delete` only when the user approves the printed list.
 - `npm run stale` - list tests whose source case changed or was removed. Reports only; exit code 1 if anything is stale or removed.
 
 ### @single-attempt tests
@@ -96,6 +98,7 @@ See `docs/STRUCTURE.md` for the folder map, the steps (what each reads and write
 - Order in one line: `getByTestId`, `getByRole`, `getByLabel`, `getByText`; `getByPlaceholder` is a last resort and needs a comment explaining why no role or label exists.
 - Use web-first assertions (`await expect(locator).toBeVisible()`, `toHaveText`, etc.), not manual checks on values read from the page.
 - Tests must be independent: no reliance on run order or state left by another test. Each test sets up its own data.
+- **Data a test creates on QA must be cleaned up.** Such a test imports `test` from `utils/fixtures` and calls `cleanup.register(kind, name)` the moment it creates something (name from `uniqueName()`, kind `'workflow'` today); the fixture deletes it after the test, pass or fail, and a failed cleanup fails the test. verify rejects a spec that creates data without it (`cleanup-missing`, `cleanup-fixture-missing`; rule in `config/policy.json` `cleanup`). Only never-published Drafts can be deleted, so a case that must publish what it creates stays blocked until the user decides. How: `templates/cleanup.md`.
 - Put page interactions in page objects in `pages/`; keep specs focused on steps and assertions. Shared code goes in `utils/`.
 
 ## Test titles

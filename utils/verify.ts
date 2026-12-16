@@ -8,7 +8,8 @@ import { REPORT_VERSION, verdictFor, type PolicyFinding, type VerifyReport, type
  * Phase C, verify: pure rule checks on a test file (no AI, no browser) and helpers to build the report.
  * The rules come from config/policy.json (banned patterns, title and source-comment formats) plus the checks below.
  * Finding ids: source-comment-missing, source-comment-format, hash-mismatch, no-expect, hard-coded-credentials,
- * title-format, retries, single-attempt-repeat, path-not-allowed, import-not-allowed, and the policy ids (hard-wait,
+ * title-format, retries, single-attempt-repeat, path-not-allowed, import-not-allowed, cleanup-missing,
+ * cleanup-fixture-missing, and the policy ids (hard-wait,
  * sleep, xpath, test-skip, test-fixme, test-only, pause).
  */
 export interface PolicyPattern {
@@ -22,6 +23,8 @@ export interface VerifyPolicy {
   testTitle: { pattern: string };
   sourceComment: { pattern: string };
   singleAttempt: { tag: string };
+  /** Cleanup of created data (config/policy.json "cleanup"). Optional so older policy files still load. */
+  cleanup?: { creationPatterns: string[]; registerPattern: string; fixtureModule: string };
 }
 
 export interface RuleInput {
@@ -150,6 +153,17 @@ export function checkTestFile(input: RuleInput): RuleResult {
     codeLines.forEach((l, i) => {
       if (/\brepeatEach\b|--repeat-each|\bretries\b|\.configure\(\s*\{[^}]*\bmode\s*:\s*['"]serial/.test(l)) add('single-attempt-repeat', i + 1, 'a @single-attempt test must never be repeated or retried');
     });
+  }
+
+  // Data a test creates must be registered for cleanup, and the test must come from the cleanup fixture.
+  if (policy.cleanup) {
+    const creates = policy.cleanup.creationPatterns.map((s) => new RegExp(s));
+    const at = codeLines.findIndex((l) => creates.some((re) => re.test(l)));
+    const registers = new RegExp(policy.cleanup.registerPattern).test(code);
+    if (at >= 0 && !registers) add('cleanup-missing', at + 1, 'the test creates data but never calls cleanup.register(kind, name); created data must be cleaned up');
+    if (registers && !new RegExp(`from\\s+['"]\\.{1,2}/(?:\\.{1,2}/)*${policy.cleanup.fixtureModule}['"]`).test(code)) {
+      add('cleanup-fixture-missing', 1, `cleanup.register is used but test is not imported from "${policy.cleanup.fixtureModule}"`);
+    }
   }
 
   // Location: the test file itself under the mapped tests folder.

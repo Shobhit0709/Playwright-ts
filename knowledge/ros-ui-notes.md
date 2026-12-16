@@ -115,3 +115,18 @@ Every toast and message seen (workflow created, rule created, the severity warni
 These are decisions made by a person, not observations of the app. They can be changed only by the person who made them.
 
 - **D1 (2026-12-15, Shobhit):** tests create their own Draft workflow in setup, with App "Audit" and a name from `uniqueName()` (prefix `AUTO-`). Cleaning up `AUTO-` workflows is still to be planned.
+
+## Workflows list: filters and search (observed 2026-12-16, `scripts/inspect-workflow-list.mts`, read-only)
+
+- Above the table: search box (placeholder "Search workflow or module..."), four dropdowns (ng-select, each a `combobox`), a **Reset** button (disabled until a filter is set) and three tab-like buttons with counts: **All 25**, **Published 22**, **Draft 3** (counts at the time; they change when data is added).
+- Dropdowns and their options: **All Modules** (Asset, Audit, Book, Desk, Drive Thru, GiSMo, Inventory, Labor, People, Sales, Tip Pool); **All Versions** (Published, Draft); **All Status** (Active, Draft, Disabled); **All Closed Loop** (Closed Loop On, Closed Loop Off). Only the Module dropdown's combobox is visible to `getByRole('combobox').nth(i)` clicks; the others were opened through their `ng-select` element.
+- Column headings: WORKFLOW, VERSION, RULES, STEPS, CLOSED LOOP, WORK ITEMS, STATUS, ACTIONS. The row text has the module in the first cell after the name (for example "Audit_Audit for Store Management Audit"), the version cell reads "v8 · Published", STATUS reads Active or Draft, and CLOSED LOOP cells were empty in every row read.
+- Search by the full name of the first row ("Audit _Title Assign Sequential_Beverage Quality Check 2025 (Cold Brew)") gave "Showing 1–1 of 1" and that single row. Search for a string with no match shows "No workflows match the current filters." with a **Reset Filters** button, the tabs read All 0 / Published 0 / Draft 0, and the footer is gone.
+- Not observed: the effect of choosing a filter option (no option was chosen), and what the CLOSED LOOP column shows for a workflow with closed loop on.
+
+## Delete Draft (observed 2026-12-16, one-off script, since replaced by `WorkflowsPage.deleteDraft`; the confirmation was NOT clicked in the first look)
+
+- In a workflow opened from the list ("Open workflow" button in its row), the heading is the workflow name and the buttons are: Version history, Edit Workflow, Publish, **Delete Draft**, Add Rule.
+- Clicking **Delete Draft** opens a `dialog` named "Delete draft" with the text "Are you sure you want to delete draft version 1? All changes in this draft will be lost. This cannot be undone." and two buttons, **Cancel** and **Delete**. There is no `alertdialog`.
+- Not observed: what the app does after **Delete** (where it navigates, whether the list count drops, whether a toast appears), and whether a workflow with a published version offers Delete Draft or something else.
+- Observed 2026-12-16 after clicking **Delete**: the dialog closes, a toast "Unified Plan" / "Draft deleted" appears, and the app returns to the Workflows list (heading "Workflow Configuration"). The deleted workflow no longer exists (a search for its name gives "No workflows match the current filters."; `npm run cleanup` finds no AUTO- rows).

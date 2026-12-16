@@ -39,6 +39,14 @@
     "namePrefix": "AUTO-",
     "helper": "utils/unique-name.ts (uniqueName)"
   },
+  "cleanup": {
+    "rule": "A test that creates data on QA must register it for cleanup the moment it creates it; the fixture in utils/fixtures.ts deletes it after the test, pass or fail.",
+    "creationPatterns": ["\\buniqueName\\s*\\(", "\\.create[A-Z]\\w*\\s*\\("],
+    "registerPattern": "\\bcleanup\\.register\\s*\\(",
+    "fixtureModule": "utils/fixtures",
+    "findingIds": ["cleanup-missing", "cleanup-fixture-missing"],
+    "note": "Only never-published Drafts named AUTO-... can be deleted (utils/cleanup.ts). A case that must publish what it creates stays blocked until the user decides how to clean it up."
+  },
   "verify": {
     "runsPerVerify": 3,
     "separateRuns": true,

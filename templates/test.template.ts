@@ -10,17 +10,21 @@
  *    rev and hash8 come from specs/<suite>/state.json (hash8 = first 8 characters of contentHash).
  *  - Steps follow the case's steps; the expected results become web-first assertions.
  *  - Independent: the test creates its own data with uniqueName() and does not depend on another test.
+ *  - Created data is cleaned up: import test from utils/fixtures (not @playwright/test) and call
+ *    cleanup.register('<kind>', name) the moment the test creates something (see templates/cleanup.md). verify rejects
+ *    a test that creates data without it (finding cleanup-missing).
  *  - No waitForTimeout / sleeps, no XPath, no test.skip / test.fixme, no weakened assertions.
  *  - Expected texts are taken from the case, or from what was observed on the app (say so in a comment).
  */
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../utils/fixtures'; // real tests: '../../utils/fixtures'
 import { uniqueName } from '../utils/unique-name';
 import { ExamplePage } from './page-object.template'; // real tests import from ../../pages/<folder>/<Name>Page
 
 // source: TC-000000 rev 1 hash 00000000
-test('[TC-000000] Example: item can be created with a valid name', async ({ page }) => {
+test('[TC-000000] Example: item can be created with a valid name', async ({ page, cleanup }) => {
   const example = new ExamplePage(page);
   const name = uniqueName('example'); // "AUTO-<timestamp>-example"
+  cleanup.register('workflow', name); // deleted after the test, pass or fail
 
   await test.step('Navigate to the screen', async () => {
     await example.goto();

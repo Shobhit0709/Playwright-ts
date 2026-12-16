@@ -21,3 +21,6 @@ playwright-report/
 # Heal attempt scope and before-snapshots (written by npm run heal:scope)
 .claude/heal-scope.json
 .claude/heal/
+
+# Generated HTML summary (npm run report, and the end of every npm run e2e)
+reports/summary/

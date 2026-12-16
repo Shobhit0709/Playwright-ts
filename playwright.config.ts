@@ -20,7 +20,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: [['html', { open: 'never' }]],
+  reporter: [['html', { open: 'never' }], ['./reporters/summary-reporter.ts']],
   use: {
     baseURL: env.BASE_URL,
     // Keep evidence of intermittent failures (e.g. the setup login): trace and screenshot on failure.

@@ -1,6 +1,6 @@
 # Plan and status
 
-The single source of truth for where this project is and what comes next. Read it first in every session; update the phase table at the end of every phase (see "Start here" in `CLAUDE.md`). Last updated: 2026-12-16 (healer drill).
+The single source of truth for where this project is and what comes next. Read it first in every session; update the phase table at the end of every phase (see "Start here" in `CLAUDE.md`). Last updated: 2026-12-16 (cleanup of test data).
 
 ## Goal
 
@@ -45,12 +45,15 @@ Status: DONE (built, unit-tested, committed), BUILT (code exists and is unit-tes
 - **2026-12-16, Shobhit:** approved a healer drill on TC-154917 against QA. It found a real weakness: QA now has 25 workflows, paged at 20 rows, so the hand-written `totalWorkflows()` failed. Fixed in the page object by counting rows from the footer range (same strictness). Other people create workflows on QA, so the list will keep growing.
 - **2026-12-16:** `templates/unique-name.md` added so the generator can learn `uniqueName()` without widening its read guard.
 - **2026-12-16, Shobhit (pending as D2):** prefer UI-validation cases over data-driven ones; other pilot cases wait until the structure works end to end.
+- **2026-12-16, Shobhit:** every test that creates data on QA must clean it up, pass or fail. Built: `utils/cleanup.ts` (rules, `CleanupRegistry`), `utils/fixtures.ts` (`cleanup` fixture), `WorkflowsPage.deleteDraft`, `npm run cleanup` sweeper (dry run, `--delete --expect N`), verify findings `cleanup-missing` / `cleanup-fixture-missing`, `templates/cleanup.md`. Only never-published Drafts can be deleted. `AUTO-INSPECT-20261215132858211` was deleted on QA with approval (list 25 -> 24).
+- **2026-12-16, Shobhit:** reporting results to Azure is skipped for now (deferred).
+- **2026-12-16, Shobhit:** an HTML summary report is generated automatically at the end of every `npm run e2e` (and by `npm run report`): `reports/summary/index.html`, git-ignored, static HTML with no scripts. Built from repository files; "working/failing" come from the last e2e run, else the latest verify report. It does not show leftover QA data.
 
 ## Open items
 
-1. **QA cleanup of `AUTO-` workflows.** The inspection left workflow `AUTO-INSPECT-20261215132858211` (id 40, Draft, 4 rules) on QA; Shobhit removes it by hand. A cleanup plan for `AUTO-` workflows created by tests (D1) is not designed. Needs your approval before anything touches QA.
+1. ~~QA cleanup of `AUTO-` workflows~~ built 2026-12-16 (see decisions). **Not yet proven:** `deleteDraft`, the fixture teardown and `npm run cleanup -- --delete` have never run against QA (the one real deletion was a one-off script with the same steps). Needs your approval for a real run: one test that creates a Draft, is cleaned up, and leaves the list unchanged.
 2. ~~Real 3-run proof of the verifier on TC-154917~~ DONE 2026-12-16: PASS, 3 of 3. Remaining: the setup login (`[setup] authenticate`) is intermittent (1 failure in 6 logins that day: `toHaveURL(/Home/Dashboard$/)` timed out at 5 s with the app already loaded). Needs a decision from you; timeouts and retries are not changed without your approval.
-3. **Reporting results to Azure.** No design yet. Needs a decision on what is written (test run results? attachments?) and permission to write at all, since access is read-only.
+3. **Reporting results to Azure.** Deferred by the user (2026-12-16). No design yet. Needs a decision on what is written (test run results? attachments?) and permission to write at all, since access is read-only.
 4. **48 unreviewed cases** in suite 154914 (readiness.md shows 48 UNREVIEWED). Decide whether to review them, and in what batch size.
 5. **Pilot cases waiting for answers:** 154921, 154922 (skipped with open questions in `reports/generate/`; the editor inspection answered many, some remain), 154923 and 154943 (skipped), 154916 (on hold, question for the case author).
 6. ~~Commit the healer phase (D)~~ done, `03d64ab`. ~~Healer drill~~ done 2026-12-16. Next: generator proof on one simple screen-check case whose questions are answered, then the setup-login decision, then the reporter design.

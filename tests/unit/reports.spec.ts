@@ -255,6 +255,16 @@ test.describe('policy.json and templates agree', () => {
 });
 
 test.describe('uniqueName', () => {
+  test('templates/cleanup.md and the test template describe the real cleanup API, and the generator points to it', () => {
+    const root = path.resolve(__dirname, '..', '..');
+    const doc = fs.readFileSync(path.join(root, 'templates', 'cleanup.md'), 'utf8');
+    for (const s of ['utils/fixtures', 'cleanup.register(', "'workflow'", 'cleanup-missing', 'cleanup-fixture-missing', 'uniqueName(']) expect(doc).toContain(s);
+    expect(fs.readFileSync(path.join(root, 'templates', 'test.template.ts'), 'utf8')).toContain("cleanup.register('workflow', name)");
+    expect(fs.readFileSync(path.join(root, '.claude', 'agents', 'test-generator.md'), 'utf8')).toContain('templates/cleanup.md');
+    const policy = JSON.parse(fs.readFileSync(path.join(root, 'config', 'policy.json'), 'utf8'));
+    expect(policy.cleanup.findingIds).toEqual(['cleanup-missing', 'cleanup-fixture-missing']);
+  });
+
   test('templates/unique-name.md matches the function (the generator cannot read utils/)', () => {
     const doc = fs.readFileSync(path.join(path.resolve(__dirname, '..', '..'), 'templates', 'unique-name.md'), 'utf8');
     expect(doc).toContain('uniqueName(label?: string): string');

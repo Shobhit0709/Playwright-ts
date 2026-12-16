@@ -1,0 +1,10 @@
+// FABRICATED fixture for tests/unit/verify.spec.ts (case 900001); not a real test and never run.
+import { test, expect } from '@playwright/test';
+import { SamplePage } from '../../pages/unified-plan/SamplePage';
+
+// source: TC-900001 rev 2 hash abcdef12
+test('[TC-900001] Sample title', async ({ page }) => {
+  const sample = new SamplePage(page);
+  // uniqueName('x') and sample.createThing() in a comment do not create data
+  await expect(sample.heading).toBeVisible();
+});
