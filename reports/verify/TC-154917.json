@@ -1,0 +1,29 @@
+{
+  "step": "verify",
+  "version": 1,
+  "caseId": 154917,
+  "testFile": "tests/unified-plan/workflows.spec.ts",
+  "verifiedAt": "2026-12-16T06:02:18.564Z",
+  "requiredRuns": 3,
+  "runs": [
+    {
+      "run": 1,
+      "status": "passed",
+      "durationMs": 10712
+    },
+    {
+      "run": 2,
+      "status": "passed",
+      "durationMs": 9883
+    },
+    {
+      "run": 3,
+      "status": "passed",
+      "durationMs": 10429
+    }
+  ],
+  "verdict": "PASS",
+  "policyFindings": [],
+  "mode": "full",
+  "typecheck": "passed"
+}

@@ -278,7 +278,18 @@ export function runFromPlaywrightJson(json: PwJson, opts: { run: number; caseId:
   }
   const results = mine[0].test.results ?? [];
   const last = results[results.length - 1];
-  if (!last) return failed('the test has no result');
+  if (!last) {
+    // The test never ran. When a dependency (the setup login) failed, report that failure and keep its evidence.
+    const dep = tests.flatMap((x) => (x.test.projectName !== opts.project ? (x.test.results ?? []) : [])).find((r) => r.status === 'failed' || r.status === 'timedOut');
+    if (dep) {
+      const attach = (n: string) => toRel(dep.attachments?.find((x) => x.name === n)?.path, opts.root);
+      return failed(`the test did not run because project setup failed: ${dep.error?.message ?? dep.errors?.[0]?.message ?? `status ${dep.status}`}`, {
+        tracePath: attach('trace') ?? 'test-results',
+        ...(attach('screenshot') ? { screenshotPath: attach('screenshot') } : {}),
+      });
+    }
+    return failed('the test has no result', { tracePath: 'test-results' });
+  }
   const dur = Math.max(0, Math.round(last.duration ?? opts.wallMs));
   if (last.status === 'passed') return { run: opts.run, status: 'passed', durationMs: dur };
   const msg = last.error?.message ?? last.errors?.[0]?.message ?? `status ${last.status}`;

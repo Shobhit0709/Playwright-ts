@@ -130,6 +130,20 @@ test.describe('reading a Playwright JSON result (fabricated)', () => {
   test('timedOut keeps its status', () => {
     expect(runFromPlaywrightJson(json('[TC-900001] t', { status: 'timedOut', duration: 1, error: { message: 'Test timeout' } }), opts).status).toBe('timedOut');
   });
+  test('the test never ran because setup failed: report the setup failure with its evidence', () => {
+    const j: PwJson = {
+      suites: [
+        { specs: [{ title: 'authenticate', tests: [{ projectName: 'setup', results: [{ status: 'failed', duration: 9, error: { message: 'expect(page).toHaveURL failed\nsecond' }, attachments: [{ name: 'trace', path: 'C:\\proj\\test-results\\s\\trace.zip' }] }] }] }] },
+        { specs: [{ title: '[TC-900001] t', tests: [{ projectName: 'chromium', results: [] }] }] },
+      ],
+    };
+    const r = runFromPlaywrightJson(j, opts);
+    expect(r.status).toBe('failed');
+    expect(r.errorMessage).toBe('the test did not run because project setup failed: expect(page).toHaveURL failed');
+    expect(r.tracePath).toBe('test-results/s/trace.zip');
+    const none = runFromPlaywrightJson({ suites: [{ specs: [{ title: '[TC-900001] t', tests: [{ projectName: 'chromium', results: [] }] }] }] }, opts);
+    expect(none.tracePath).toBe('test-results');
+  });
   test('no matching test, wrong project, or two matches count as failed, never passed', () => {
     expect(runFromPlaywrightJson({ suites: [] }, opts).status).toBe('failed');
     expect(runFromPlaywrightJson(json('[TC-900001] t', { status: 'passed' }, 'single-attempt'), opts).status).toBe('failed');
