@@ -159,3 +159,62 @@ export function checkPageObjects(after: Map<string, string>, head: Map<string, s
   }
   return problems;
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Heal mode (npm run pageobjects:check -- --mode heal, and npm run heal:check).
+ * A heal may change the BODY of a page-object member (a locator, a condition-based wait) and may add members.
+ * It may not remove, rename or change the signature of a member that another test uses:
+ *  - method, getter, setter: modifiers, name, type parameters, parameters and return type;
+ *  - property: modifiers, name, optionality and type annotation (the initializer, usually a locator, may change);
+ *  - constructor: modifiers and parameters (protected when another test creates the class).
+ * The class itself may not be removed, renamed or get another header. `isUsed(className, memberName)` says whether
+ * another test uses a member; the constructor is asked as memberName "constructor".
+ * ------------------------------------------------------------------------------------------------------------- */
+export type MemberUse = (className: string, memberName: string) => boolean;
+
+function memberName(label: string): string {
+  return label.replace(/^(static )?(get |set )?/, '');
+}
+
+function signatureOf(m: ts.ClassElement, sf: ts.SourceFile): string {
+  const mods = (ts.canHaveModifiers(m) ? (ts.getModifiers(m) ?? []) : []).map((x) => x.getText(sf)).join(' ');
+  const q = (n: ts.Node | undefined) => (n ? print(n, sf) : '');
+  if (ts.isMethodDeclaration(m) || ts.isGetAccessorDeclaration(m) || ts.isSetAccessorDeclaration(m)) {
+    const tp = ('typeParameters' in m && m.typeParameters ? m.typeParameters.map((p) => print(p, sf)).join(',') : '');
+    return `${mods} ${m.name.getText(sf)}${ts.isMethodDeclaration(m) && m.questionToken ? '?' : ''}<${tp}>(${m.parameters.map((p) => print(p, sf)).join(', ')}): ${q(m.type)}`;
+  }
+  if (ts.isPropertyDeclaration(m)) {
+    return `${mods} ${m.name.getText(sf)}${m.questionToken ? '?' : ''}${m.exclamationToken ? '!' : ''}: ${q(m.type)}`;
+  }
+  if (ts.isConstructorDeclaration(m)) return `${mods} constructor(${m.parameters.map((p) => print(p, sf)).join(', ')})`;
+  return print(m, sf);
+}
+
+/** Compares one page-object file before and after a heal. See the block comment above for what is allowed. */
+export function compareClassMembersHeal(before: string, after: string, file: string, isUsed: MemberUse): PageObjectProblem[] {
+  const problems: PageObjectProblem[] = [];
+  const sfBefore = parse(before, file);
+  const sfAfter = parse(after, file);
+  const classesAfter = classes(sfAfter);
+  for (const [className, cb] of classes(sfBefore)) {
+    const ca = classesAfter.get(className);
+    if (!ca) {
+      problems.push({ file, member: className, message: 'class removed or renamed' });
+      continue;
+    }
+    if (classHeader(cb, sfBefore) !== classHeader(ca, sfAfter)) {
+      problems.push({ file, member: className, message: `class declaration changed (was "${classHeader(cb, sfBefore)}", now "${classHeader(ca, sfAfter)}")` });
+    }
+    const mb = members(cb, sfBefore);
+    const ma = members(ca, sfAfter);
+    for (const [k, m] of mb) {
+      const name = k === 'constructor' ? 'constructor' : memberName(m.label);
+      if (!isUsed(className, name)) continue;
+      const where = `${className}.${m.label}`;
+      const other = ma.get(k);
+      if (!other) problems.push({ file, member: where, message: 'removed or renamed, but another test uses it' });
+      else if (signatureOf(m.node, sfBefore) !== signatureOf(other.node, sfAfter)) problems.push({ file, member: where, message: 'name, modifiers, parameters or type changed, but another test uses it' });
+    }
+  }
+  return problems;
+}

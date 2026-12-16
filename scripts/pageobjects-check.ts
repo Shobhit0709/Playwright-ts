@@ -6,22 +6,51 @@
  * additive (default): fails if any existing class member was removed, renamed, or has a changed body, type or
  * signature; new files, new classes and new members are fine (see utils/pageobjects.ts). Reads only.
  * Exit code 1 when a problem is found (lists file and member), 2 on a usage error or when git cannot be read.
- * The heal mode is not implemented yet.
+ * heal: --mode heal --before <dir> --after <dir>: after a heal, page-object bodies (locators) may change, but a member another test
+ * uses may not be removed, renamed or re-signed (utils/pageobjects.ts, compareClassMembersHeal). npm run heal:check runs all healing rules.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { checkPageObjects } from '../utils/pageobjects';
+import { checkPageObjects, compareClassMembersHeal } from '../utils/pageobjects';
+import { importedPagePaths, loadTree, makeIsUsed } from '../utils/heal-check';
 
 const ROOT = path.resolve(__dirname, '..');
 const mi = process.argv.indexOf('--mode');
 const mode = mi === -1 ? 'additive' : process.argv[mi + 1];
 if (mode === 'heal') {
-  console.error('The heal mode is not implemented yet.');
-  process.exit(2);
+  // Page objects only; heal:check runs the same comparison together with the other healing rules.
+  const val = (n: string) => (process.argv.indexOf(n) === -1 ? undefined : process.argv[process.argv.indexOf(n) + 1]);
+  const beforeDir = val('--before');
+  const afterDir = val('--after');
+  if (!beforeDir || !afterDir) {
+    console.error('Usage: npm run pageobjects:check -- --mode heal --before <dir> --after <dir>');
+    process.exit(2);
+  }
+  const b = loadTree(path.resolve(beforeDir));
+  const a = loadTree(path.resolve(afterDir));
+  const tests = [...b.entries()].filter(([f]) => /^tests\/(?!unit\/).*\.spec\.ts$/.test(f));
+  let bad = 0;
+  for (const [f, text] of b) {
+    if (!/^pages\/.*\.ts$/.test(f)) continue;
+    const now = a.get(f);
+    if (now === undefined) {
+      console.log(`FAIL ${f}: (file): file removed or renamed`);
+      bad++;
+      continue;
+    }
+    const users = tests.filter(([tf, tt]) => importedPagePaths(tf, tt).includes(f.replace(/\.ts$/, '')));
+    const used = makeIsUsed(users);
+    for (const p of compareClassMembersHeal(text, now, f, used)) {
+      console.log(`FAIL ${p.file}: ${p.member}: ${p.message}`);
+      bad++;
+    }
+  }
+  console.log(bad === 0 ? 'OK: no page-object member used by another test was removed, renamed or re-signed' : `\n${bad} problem(s).`);
+  process.exit(bad === 0 ? 0 : 1);
 }
 if (mode !== 'additive') {
-  console.error('Usage: npm run pageobjects:check [-- --mode additive]');
+  console.error('Usage: npm run pageobjects:check [-- --mode additive | --mode heal --before <dir> --after <dir>]');
   process.exit(2);
 }
 

@@ -10,6 +10,8 @@ import {
   type GenerateReport,
   type HealReport,
   type VerifyReport,
+  HEAL_CLASSIFICATIONS,
+  MAX_HEAL_ATTEMPTS,
 } from '../../utils/reports';
 import { uniqueName } from '../../utils/unique-name';
 
@@ -52,10 +54,14 @@ const heal = (): HealReport => ({
   testFile: 'tests/sample/sample.spec.ts',
   healedAt: '2030-01-01T10:10:00.000Z',
   basedOnVerify: 'reports/verify/TC-900001.json',
+  classification: 'LOCATOR_OR_WAIT',
+  attempt: 1,
+  diagnosis: 'The Save button text matched two elements, so the click hit the wrong one.',
+  evidence: ['reports/verify/TC-900001.json', 'test-results/verify/TC-900001/run-1/trace.zip'],
+  filesChanged: ['pages/sample/SamplePage.ts'],
   changes: [{ file: 'pages/sample/SamplePage.ts', kind: 'locator', before: "getByText('Save')", after: "getByRole('button', { name: 'Save' })", reason: 'Text matched two elements' }],
   assertionsChanged: false,
-  outcome: 'fixed',
-  reverify: 'reports/verify/TC-900001.json',
+  outcome: 'edited',
 });
 
 test.describe('generate report', () => {
@@ -124,20 +130,68 @@ test.describe('verify report', () => {
 });
 
 test.describe('heal report', () => {
+  const msg = (r: unknown) => validateHealReport(r).join(' | ');
+  const noEdit = (classification: string, outcome: string, extra: object = {}) => ({ ...heal(), classification, outcome, filesChanged: [], changes: [], ...extra });
   test('valid sample passes', () => expect(validateHealReport(heal())).toEqual([]));
   test('assertions may never change', () => {
-    expect(validateHealReport({ ...heal(), assertionsChanged: true }).join()).toMatch(/assertionsChanged must be false/);
+    expect(msg({ ...heal(), assertionsChanged: true })).toMatch(/assertionsChanged must be false/);
     const c = { ...heal().changes[0], kind: 'assertion' };
-    expect(validateHealReport({ ...heal(), changes: [c] }).join()).toMatch(/assertions may never change/);
+    expect(msg({ ...heal(), changes: [c] })).toMatch(/assertions may never change/);
   });
-  test('bug-draft outcome needs a draft under bugs/, and only then', () => {
-    expect(validateHealReport({ ...heal(), outcome: 'bug-draft', reverify: undefined }).join()).toMatch(/bugs\//);
-    expect(validateHealReport({ ...heal(), outcome: 'bug-draft', bugDraft: 'bugs/TC-900001.md', reverify: undefined })).toEqual([]);
-    expect(validateHealReport({ ...heal(), bugDraft: 'bugs/x.md' }).join()).toMatch(/only allowed/);
+  test('classification is one of the five, and required', () => {
+    for (const c of HEAL_CLASSIFICATIONS) expect(msg({ ...heal(), classification: c })).not.toMatch(/classification must be/);
+    expect(msg({ ...heal(), classification: 'FLAKY' })).toMatch(/classification must be one of/);
+    expect(msg({ ...heal(), classification: undefined })).toMatch(/classification must be one of/);
   });
-  test('fixed needs a reverify report', () => {
-    expect(validateHealReport({ ...heal(), reverify: undefined }).join()).toMatch(/reverify is required/);
+  test('only LOCATOR_OR_WAIT may change files', () => {
+    for (const c of ['APP_DIFFERS_FROM_CASE', 'SPEC_CHANGED', 'ENVIRONMENT_OR_FLAKY', 'UNCLEAR']) {
+      expect(msg({ ...heal(), classification: c, outcome: c === 'APP_DIFFERS_FROM_CASE' ? 'bug-draft' : 'no-action', bugDraft: c === 'APP_DIFFERS_FROM_CASE' ? 'bugs/TC-900001.md' : undefined })).toMatch(/only LOCATOR_OR_WAIT may change files/);
+    }
+    expect(msg({ ...heal(), filesChanged: [], changes: [] })).toMatch(/LOCATOR_OR_WAIT must list filesChanged and changes/);
   });
+  test('APP_DIFFERS_FROM_CASE: bug draft under bugs/, nothing changed', () => {
+    const ok = noEdit('APP_DIFFERS_FROM_CASE', 'bug-draft', { bugDraft: 'bugs/TC-900001.md' });
+    expect(validateHealReport(ok)).toEqual([]);
+    expect(msg({ ...ok, bugDraft: undefined })).toMatch(/bugDraft must be a path under bugs\//);
+    expect(msg({ ...ok, bugDraft: 'notes/x.md' })).toMatch(/bugDraft must be a path under bugs\//);
+    expect(msg({ ...ok, outcome: 'no-action', bugDraft: undefined })).toMatch(/needs the outcome bug-draft/);
+    expect(msg({ ...heal(), bugDraft: 'bugs/x.md' })).toMatch(/only allowed/);
+  });
+  test('SPEC_CHANGED, ENVIRONMENT_OR_FLAKY and UNCLEAR: no-action', () => {
+    for (const c of ['SPEC_CHANGED', 'ENVIRONMENT_OR_FLAKY', 'UNCLEAR']) {
+      expect(validateHealReport(noEdit(c, 'no-action'))).toEqual([]);
+      expect(msg(noEdit(c, 'edited'))).toMatch(/needs the outcome no-action/);
+    }
+  });
+  test('outcomes: edited has no reverify; fixed and still-failing need one', () => {
+    expect(msg({ ...heal(), reverify: 'reports/verify/TC-900001.json' })).toMatch(/not been re-verified/);
+    expect(msg({ ...heal(), outcome: 'fixed' })).toMatch(/reverify is required/);
+    expect(msg({ ...heal(), outcome: 'still-failing' })).toMatch(/reverify is required/);
+    expect(validateHealReport({ ...heal(), outcome: 'fixed', reverify: 'reports/verify/TC-900001.json' })).toEqual([]);
+    expect(validateHealReport({ ...heal(), attempt: 2, outcome: 'still-failing', reverify: 'reports/verify/TC-900001.json' })).toEqual([]);
+    expect(msg({ ...heal(), outcome: 'done' })).toMatch(/outcome must be one of/);
+  });
+  test('attempt is 1 or 2 (at most 2 heal attempts per case)', () => {
+    expect(MAX_HEAL_ATTEMPTS).toBe(2);
+    expect(validateHealReport({ ...heal(), attempt: 2 })).toEqual([]);
+    for (const a of [0, 3, 1.5, '1', undefined]) expect(msg({ ...heal(), attempt: a })).toMatch(/attempt must be an integer from 1 to 2/);
+  });
+  test('diagnosis: required, one line, at most 400 characters', () => {
+    expect(msg({ ...heal(), diagnosis: '' })).toMatch(/diagnosis is required/);
+    expect(msg({ ...heal(), diagnosis: 'Line one.\nLine two.' })).toMatch(/one or two sentences on one line/);
+    expect(msg({ ...heal(), diagnosis: 'x'.repeat(401) })).toMatch(/at most 400/);
+  });
+  test('evidence: at least one relative path', () => {
+    expect(msg({ ...heal(), evidence: [] })).toMatch(/evidence must list at least one path/);
+    expect(msg({ ...heal(), evidence: ['C:/abs/trace.zip'] })).toMatch(/evidence\[0\] must be relative/);
+    expect(msg({ ...heal(), evidence: ['../trace.zip'] })).toMatch(/evidence\[0\] must be relative/);
+  });
+  test('filesChanged: only tests/ and pages/, relative, and every change is listed', () => {
+    expect(msg({ ...heal(), filesChanged: ['utils/reports.ts'], changes: [{ ...heal().changes[0], file: 'utils/reports.ts' }] })).toMatch(/must be a test or page object/);
+    expect(msg({ ...heal(), filesChanged: ['pages/other/X.ts'] })).toMatch(/is not listed in filesChanged/);
+    expect(msg({ ...heal(), filesChanged: ['/abs/pages/x.ts'] })).toMatch(/must be relative/);
+  });
+  test('secrets are rejected', () => expect(msg({ ...heal(), password: 'x' })).toMatch(/password/));
 });
 
 test.describe('secrets', () => {
@@ -188,6 +242,11 @@ test.describe('policy.json and templates agree', () => {
     expect(source.test('// source: TC-1 rev 1 hash zzzzzzzz')).toBe(false);
   });
 
+  test('heal policy agrees with the report contract', () => {
+    expect(policy.heal.maxAttempts).toBe(MAX_HEAL_ATTEMPTS);
+    expect(policy.heal.classifications).toEqual([...HEAL_CLASSIFICATIONS]);
+    expect(policy.heal.onlyEditsFor).toBe('LOCATOR_OR_WAIT');
+  });
   test('verify runs per case is 3 and the single-attempt tag matches the config', () => {
     expect(policy.verify.runsPerVerify).toBe(3);
     expect(policy.singleAttempt.tag).toBe('@single-attempt');

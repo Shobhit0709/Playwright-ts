@@ -55,7 +55,10 @@
   "heal": {
     "mayChange": ["locator", "wait", "test-data"],
     "mustNotChange": ["assertion", "expected-result", "title", "source-comment"],
-    "onAppMismatch": "Leave the test failing and write a bug draft in bugs/."
+    "onAppMismatch": "Leave the test failing and write a bug draft in bugs/.",
+    "maxAttempts": 2,
+    "classifications": ["LOCATOR_OR_WAIT", "APP_DIFFERS_FROM_CASE", "SPEC_CHANGED", "ENVIRONMENT_OR_FLAKY", "UNCLEAR"],
+    "onlyEditsFor": "LOCATOR_OR_WAIT"
   },
   "paths": {
     "suiteMap": "config/suite-map.json",

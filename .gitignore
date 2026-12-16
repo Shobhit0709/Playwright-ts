@@ -18,3 +18,6 @@ playwright-report/
 
 # Local runtime logs (readiness guard audit log)
 .claude/logs/
+# Heal attempt scope and before-snapshots (written by npm run heal:scope)
+.claude/heal-scope.json
+.claude/heal/

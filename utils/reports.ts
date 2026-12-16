@@ -87,7 +87,19 @@ export interface HealChange {
   reason: string;
 }
 
-/** Written by the heal step. The healer never changes an assertion or an expected result. */
+export const HEAL_CLASSIFICATIONS = ['LOCATOR_OR_WAIT', 'APP_DIFFERS_FROM_CASE', 'SPEC_CHANGED', 'ENVIRONMENT_OR_FLAKY', 'UNCLEAR'] as const;
+export type HealClassification = (typeof HEAL_CLASSIFICATIONS)[number];
+/** At most this many heal attempts per case (config/policy.json heal.maxAttempts). */
+export const MAX_HEAL_ATTEMPTS = 2;
+
+/**
+ * Written by the heal step. The healer never changes an assertion or an expected result and never runs tests.
+ * Exactly one classification per attempt; only LOCATOR_OR_WAIT may change files.
+ *   LOCATOR_OR_WAIT       outcome "edited" (written by the agent, not yet re-verified); later "fixed" or "still-failing"
+ *                         once a verify report exists (reverify). filesChanged and changes are not empty.
+ *   APP_DIFFERS_FROM_CASE outcome "bug-draft" with a draft under bugs/; the test is left failing; nothing changed.
+ *   SPEC_CHANGED, ENVIRONMENT_OR_FLAKY, UNCLEAR   outcome "no-action"; nothing changed.
+ */
 export interface HealReport {
   step: 'heal';
   version: typeof REPORT_VERSION;
@@ -96,13 +108,22 @@ export interface HealReport {
   healedAt: string;
   /** The verify report whose failure started this heal. */
   basedOnVerify: string;
+  classification: HealClassification;
+  /** 1-based; at most MAX_HEAL_ATTEMPTS. */
+  attempt: number;
+  /** One or two sentences, one line, no secrets. */
+  diagnosis: string;
+  /** Relative paths the diagnosis is based on: the verify report, trace and screenshot paths. At least one. */
+  evidence: string[];
+  /** Test and page-object files whose content changed (relative paths). Empty unless LOCATOR_OR_WAIT. */
+  filesChanged: string[];
   changes: HealChange[];
   /** Must be false: true means the heal broke the rule and the result is rejected. */
   assertionsChanged: boolean;
-  outcome: 'fixed' | 'still-failing' | 'bug-draft';
+  outcome: 'edited' | 'bug-draft' | 'no-action' | 'fixed' | 'still-failing';
   /** Path of the bug draft in bugs/, required when outcome is "bug-draft". */
   bugDraft?: string;
-  /** Verify report written after the heal, when one was run. */
+  /** Verify report written after the heal; required for "fixed" and "still-failing". */
   reverify?: string;
 }
 
@@ -232,6 +253,19 @@ export function validateHealReport(r: unknown): string[] {
   checkRelative(r.testFile, 'testFile', errors);
   checkRelative(r.basedOnVerify, 'basedOnVerify', errors);
   if (!isIso(r.healedAt)) errors.push('healedAt must be an ISO date');
+  const cls = r.classification as string;
+  if (!(HEAL_CLASSIFICATIONS as readonly string[]).includes(cls)) errors.push(`classification must be one of ${HEAL_CLASSIFICATIONS.join(', ')}`);
+  if (!isInt(r.attempt) || r.attempt < 1 || r.attempt > MAX_HEAL_ATTEMPTS) errors.push(`attempt must be an integer from 1 to ${MAX_HEAL_ATTEMPTS}`);
+  if (!isStr(r.diagnosis)) errors.push('diagnosis is required');
+  else if (/[\r\n]/.test(r.diagnosis) || r.diagnosis.length > 400) errors.push('diagnosis must be one or two sentences on one line (at most 400 characters)');
+  if (!Array.isArray(r.evidence) || r.evidence.length === 0) errors.push('evidence must list at least one path');
+  else r.evidence.forEach((p, i) => checkRelative(p, `evidence[${i}]`, errors));
+  if (!Array.isArray(r.filesChanged)) errors.push('filesChanged must be an array');
+  else
+    r.filesChanged.forEach((p, i) => {
+      checkRelative(p, `filesChanged[${i}]`, errors);
+      if (isStr(p) && !/^(tests|pages)\//.test(p)) errors.push(`filesChanged[${i}] must be a test or page object (tests/ or pages/): ${p}`);
+    });
   if (!Array.isArray(r.changes)) errors.push('changes must be an array');
   else {
     r.changes.forEach((c, i) => {
@@ -239,14 +273,29 @@ export function validateHealReport(r: unknown): string[] {
       if (!isObj(c)) return void errors.push(`${at} is not an object`);
       if (!['locator', 'wait', 'test-data'].includes(c.kind as string)) errors.push(`${at}.kind must be locator, wait or test-data (assertions may never change)`);
       for (const k of ['file', 'before', 'after', 'reason']) if (!isStr(c[k])) errors.push(`${at}.${k} is required`);
+      if (Array.isArray(r.filesChanged) && isStr(c.file) && !r.filesChanged.includes(c.file)) errors.push(`${at}.file is not listed in filesChanged`);
     });
   }
   if (r.assertionsChanged !== false) errors.push('assertionsChanged must be false: a heal may not change assertions or expected results');
-  if (!['fixed', 'still-failing', 'bug-draft'].includes(r.outcome as string)) errors.push('outcome must be fixed, still-failing or bug-draft');
+  const outcomes = ['edited', 'bug-draft', 'no-action', 'fixed', 'still-failing'];
+  if (!outcomes.includes(r.outcome as string)) errors.push(`outcome must be one of ${outcomes.join(', ')}`);
+  const edits = Array.isArray(r.filesChanged) && r.filesChanged.length > 0;
+  const hasChanges = Array.isArray(r.changes) && r.changes.length > 0;
+  if (cls === 'LOCATOR_OR_WAIT') {
+    if (!['edited', 'fixed', 'still-failing'].includes(r.outcome as string)) errors.push('LOCATOR_OR_WAIT needs the outcome edited, fixed or still-failing');
+    if (!edits || !hasChanges) errors.push('LOCATOR_OR_WAIT must list filesChanged and changes (otherwise the classification is UNCLEAR)');
+  } else if ((HEAL_CLASSIFICATIONS as readonly string[]).includes(cls)) {
+    if (edits || hasChanges) errors.push(`only LOCATOR_OR_WAIT may change files; ${cls} must have empty filesChanged and changes`);
+    if (cls === 'APP_DIFFERS_FROM_CASE' ? r.outcome !== 'bug-draft' : r.outcome !== 'no-action') {
+      errors.push(cls === 'APP_DIFFERS_FROM_CASE' ? 'APP_DIFFERS_FROM_CASE needs the outcome bug-draft' : `${cls} needs the outcome no-action`);
+    }
+  }
   if (r.outcome === 'bug-draft') {
     if (!isStr(r.bugDraft) || !/^bugs\//.test(r.bugDraft)) errors.push('bugDraft must be a path under bugs/ when outcome is "bug-draft"');
+    else checkRelative(r.bugDraft, 'bugDraft', errors);
   } else if (r.bugDraft !== undefined) errors.push('bugDraft is only allowed when outcome is "bug-draft"');
   if (r.reverify !== undefined) checkRelative(r.reverify, 'reverify', errors);
-  if (r.outcome === 'fixed' && !isStr(r.reverify)) errors.push('reverify is required when outcome is "fixed"');
+  if ((r.outcome === 'fixed' || r.outcome === 'still-failing') && !isStr(r.reverify)) errors.push(`reverify is required when outcome is "${String(r.outcome)}"`);
+  if (r.outcome === 'edited' && r.reverify !== undefined) errors.push('an "edited" report has not been re-verified yet: no reverify');
   return [...errors, ...findSecrets(r)];
 }
