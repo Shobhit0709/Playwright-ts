@@ -13,7 +13,7 @@ import {
   HEAL_CLASSIFICATIONS,
   MAX_HEAL_ATTEMPTS,
 } from '../../utils/reports';
-import { uniqueName } from '../../utils/unique-name';
+import { AUTO_PREFIX, uniqueName } from '../../utils/unique-name';
 
 // FABRICATED sample reports: ids, hashes, paths, times and messages are invented for these tests and come from no real run.
 const generate = (): GenerateReport => ({
@@ -255,6 +255,12 @@ test.describe('policy.json and templates agree', () => {
 });
 
 test.describe('uniqueName', () => {
+  test('templates/unique-name.md matches the function (the generator cannot read utils/)', () => {
+    const doc = fs.readFileSync(path.join(path.resolve(__dirname, '..', '..'), 'templates', 'unique-name.md'), 'utf8');
+    expect(doc).toContain('uniqueName(label?: string): string');
+    expect(doc).toContain(uniqueName('severity', new Date('2030-12-31T23:59:59.123Z')));
+    expect(doc).toContain(`\`AUTO_PREFIX\`, the string \`'${AUTO_PREFIX}'\``);
+  });
   test('prefix, UTC timestamp and optional label', () => {
     const d = new Date(Date.UTC(2030, 0, 2, 3, 4, 5, 6));
     expect(uniqueName(undefined, d)).toBe('AUTO-20300102030405006');

@@ -1,0 +1,33 @@
+{
+  "step": "heal",
+  "version": 1,
+  "caseId": 154917,
+  "testFile": "tests/unified-plan/workflows.spec.ts",
+  "healedAt": "2026-12-16T00:00:00.000Z",
+  "basedOnVerify": "reports/verify/TC-154917.json",
+  "classification": "LOCATOR_OR_WAIT",
+  "attempt": 1,
+  "diagnosis": "All 3 runs timed out at saveButton.click(): the locator looked for a dialog button named 'Submit', but the New Workflow dialog button is named 'Save' (page snapshot and screenshot).",
+  "evidence": [
+    "reports/verify/TC-154917.json",
+    "test-results/verify/TC-154917/run-1/unified-plan-workflows--TC-34660-when-workflow-name-is-blank-chromium/error-context.md",
+    "test-results/verify/TC-154917/run-1/unified-plan-workflows--TC-34660-when-workflow-name-is-blank-chromium/test-failed-1.png",
+    "test-results/verify/TC-154917/run-1/unified-plan-workflows--TC-34660-when-workflow-name-is-blank-chromium/trace.zip",
+    "knowledge/ros-ui-notes.md"
+  ],
+  "filesChanged": [
+    "pages/unified-plan/WorkflowsPage.ts"
+  ],
+  "changes": [
+    {
+      "file": "pages/unified-plan/WorkflowsPage.ts",
+      "kind": "locator",
+      "before": "this.dialog.getByRole('button', { name: 'Submit', exact: true })",
+      "after": "this.dialog.getByRole('button', { name: 'Save', exact: true })",
+      "reason": "The dialog has Cancel and Save buttons (no Submit); the case step says Save and ros-ui-notes records the same."
+    }
+  ],
+  "assertionsChanged": false,
+  "outcome": "fixed",
+  "reverify": "reports/verify/TC-154917.json"
+}

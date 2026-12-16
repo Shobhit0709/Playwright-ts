@@ -32,17 +32,27 @@ export class WorkflowsPage {
     await expect(this.newWorkflowButton).toBeVisible();
   }
 
-  /** Total workflows according to the list footer ("Showing 1–17 of 17"), once the rows have loaded. */
-  async totalWorkflows(): Promise<number> {
+  /**
+   * The list is paged (observed 2026-12-16: "Showing 1–20 of 25", 20 rows per page), so the rows on screen can be fewer
+   * than the total. The footer "Showing <from>–<to> of <total>" says how many rows this page must show.
+   */
+  private async footer(): Promise<{ total: number; rowsOnPage: number }> {
     await expect(this.listSummary).toBeVisible();
-    const total = Number((await this.listSummary.innerText()).match(/of (\d+)$/)![1]);
-    await expect(this.listRows).toHaveCount(total);
+    const m = (await this.listSummary.innerText()).match(/(\d+)–(\d+) of (\d+)$/)!;
+    return { total: Number(m[3]), rowsOnPage: Number(m[2]) - Number(m[1]) + 1 };
+  }
+
+  /** Total workflows according to the list footer ("Showing 1–20 of 25"), once this page's rows have loaded. */
+  async totalWorkflows(): Promise<number> {
+    const { total, rowsOnPage } = await this.footer();
+    await expect(this.listRows).toHaveCount(rowsOnPage);
     return total;
   }
 
   async expectWorkflowCount(total: number) {
     await expect(this.listSummary).toHaveText(new RegExp(`of ${total}$`));
-    await expect(this.listRows).toHaveCount(total);
+    const { rowsOnPage } = await this.footer();
+    await expect(this.listRows).toHaveCount(rowsOnPage);
   }
 
   async openNewWorkflow() {

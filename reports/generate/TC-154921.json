@@ -6,16 +6,24 @@
   "rev": 1,
   "hash8": "3852637e",
   "readiness": "READY",
-  "generatedAt": "2026-12-15T00:00:00.000Z",
+  "generatedAt": "2026-12-16T00:00:00.000Z",
   "status": "skipped",
-  "reason": "The case does not say which existing Draft workflow to open, and knowledge/ros-ui-notes.md has nothing on the workflow editor or rule editor, so the steps cannot be written without guessing.",
-  "files": {"test": null, "page": null},
+  "reason": "The case does not give values for two required fields of the AI Submission Review rule dialog (Evaluation instructions and Entity scope form), and its only named form, DD_Foodquality, is not in the Entity scope list on QA. Writing the test would mean inventing data.",
+  "files": {
+    "test": null,
+    "page": null
+  },
   "testTitle": null,
   "policyFindings": [],
-  "notes": ["Precheck verified by reading: readiness READY, specHash matches contentHash, case not on hold, suite folders match.", "Nothing was run or opened in a browser."],
+  "notes": [
+    "Checked by reading: state.json rev 1 and contentHash starts 3852637e; readiness verdict READY with no override; case is not onHold in config/pilot.json; suite map folders match the precheck.",
+    "Decision D1 (own Draft workflow, App Audit, name from uniqueName()) would be applied for steps 2-3; the case text 'Open an existing Draft workflow' is covered by it.",
+    "Severity 50 and look-back (Days) 180 are the dialog defaults (knowledge/ros-ui-notes.md), so the case's test data would pass even if the test never set them; the assertion 'severity >= 50 · 180 days history' is observed and could be used once the open questions are answered.",
+    "Nothing was run or opened in a browser."
+  ],
   "openQuestions": [
-    "Step 3: which existing Draft workflow should be opened (name), or may the test create its own Draft workflow first and with which App?",
-    "Step 4: how is the AI Submission Review rule added in the workflow editor (which button, field labels for severity and history, and is the operator >= chosen or fixed)?",
-    "Step 4 and 5: how is the rule shown with its values and what does 'persists after reopening' check exactly (which text or fields)?"
+    "Step 4: which form must be chosen in 'Entity scope (StoreForm)' for the AI Submission Review rule, given that DD_Foodquality (named in the prerequisites) is not in the list on QA?",
+    "Step 4: what text should be entered in the required 'Evaluation instructions' field (20-4000 characters); the Test Data does not give one?",
+    "Step 4: what rule name should be used (may it be a uniqueName() value), and what exact condition text is expected for 'Rule is displayed with the configured values'?"
   ]
 }
