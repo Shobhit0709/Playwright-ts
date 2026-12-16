@@ -4,6 +4,7 @@ Playwright + TypeScript end-to-end tests for ROS (Restaurant Operating System).
 
 ## Start here
 
+- **`/autotest [ids]` runs the whole chain** (sync, stale, readiness, precheck, generate, verify, heal, e2e, report) for the given cases or what changed. It shows a plan and waits for one yes, then stops at every human gate (changed case to review, generator open question, non-locator failure, 2 heal attempts used). It never commits, pushes, publishes or writes to Azure. Definition: `.claude/commands/autotest.md`.
 - **Read `docs/PLAN.md` first in every session.** It has the goal, the phase table (status, commit, command, what is not yet proven), the dated decisions, the open items and the working rules. `/next` reads it, states the current phase and proposes the next step as a plan, then waits for approval.
 - **Update the status table in `docs/PLAN.md` at the end of every phase** (status, commit hash, what is still unproven), and add new decisions and open items there. Do not let it drift from the repository.
 - One phase at a time, plan before build, stop at each gate for approval, no commit until approved.

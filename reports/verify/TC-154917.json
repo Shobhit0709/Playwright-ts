@@ -3,23 +3,23 @@
   "version": 1,
   "caseId": 154917,
   "testFile": "tests/unified-plan/workflows.spec.ts",
-  "verifiedAt": "2026-12-16T07:54:59.399Z",
+  "verifiedAt": "2026-12-16T11:13:56.764Z",
   "requiredRuns": 3,
   "runs": [
     {
       "run": 1,
       "status": "passed",
-      "durationMs": 11585
+      "durationMs": 11941
     },
     {
       "run": 2,
       "status": "passed",
-      "durationMs": 11128
+      "durationMs": 12911
     },
     {
       "run": 3,
       "status": "passed",
-      "durationMs": 10620
+      "durationMs": 11673
     }
   ],
   "verdict": "PASS",
